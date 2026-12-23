@@ -19,10 +19,6 @@ function subscribe(listener: () => void) {
 
 const MINUTE = 60_000;
 const minuteStart = () => Math.floor(serverNow() / MINUTE) * MINUTE;
-const second = () => Math.floor(serverNow() / 1000);
 
 /** Server time at the start of the current minute. Re-renders once a minute, not every second. */
 export const useNow = (): number => useSyncExternalStore(subscribe, minuteStart, minuteStart);
-
-/** Server time in whole seconds, for countdowns. */
-export const useSecond = (): number => useSyncExternalStore(subscribe, second, second);

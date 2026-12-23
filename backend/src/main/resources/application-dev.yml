@@ -7,6 +7,8 @@ spring:
 qa:
   jwt:
     secret: ${QA_JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+  qr:
+    secret: ${QA_QR_SECRET:dev-only-qr-secret-change-me-0123456789abcdef}
   cookies:
     secure: ${QA_COOKIE_SECURE:false}
   argon2:

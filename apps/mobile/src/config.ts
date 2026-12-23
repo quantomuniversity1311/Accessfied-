@@ -9,9 +9,6 @@
  */
 export const API_URL: string = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/+$/, '');
 
-/** Ask for a new QR code this long before the current one expires (server time). */
-export const QR_REFRESH_LEAD_MS = 10_000;
-
 /** How long a granted result stays up when "Return to scanner automatically" is on. */
 export const AUTO_RETURN_MS = 2500;
 

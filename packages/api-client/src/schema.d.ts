@@ -78,7 +78,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Issue a short-lived QR token for the authenticated student (no-store) */
+        /** The authenticated student's permanent QR token (no-store); it changes only when an administrator resets it */
         post: operations["issue"];
         delete?: never;
         options?: never;

@@ -1,6 +1,6 @@
 # Quantum Access
 
-QR-based access to Quantum University services. Students show one short-lived QR code. Staff scan it
+QR-based access to Quantum University services. Each student has one permanent QR code, which only an administrator can reset. Staff scan it
 for a service, and the server decides, atomically and exactly once, whether to grant access. Built
 to the *Quantum Access Low-Level Design v1.0* (`docs/spec/`).
 

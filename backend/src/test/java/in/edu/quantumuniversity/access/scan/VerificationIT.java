@@ -3,11 +3,14 @@ package in.edu.quantumuniversity.access.scan;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import in.edu.quantumuniversity.access.common.crypto.Tokens;
 import in.edu.quantumuniversity.access.common.error.ApiException;
+import in.edu.quantumuniversity.access.qr.QrTokenService;
 import in.edu.quantumuniversity.access.support.Fixtures;
 import in.edu.quantumuniversity.access.support.Fixtures.Person;
 import in.edu.quantumuniversity.access.support.Fixtures.Rule;
 import in.edu.quantumuniversity.access.support.IntegrationTest;
+import java.sql.Timestamp;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,6 +34,8 @@ class VerificationIT extends IntegrationTest {
     VerificationService verification;
     @Autowired
     TransactionTemplate tx;
+    @Autowired
+    QrTokenService qrTokens;
 
     UUID mess;
     Person staff;
@@ -205,7 +210,7 @@ class VerificationIT extends IntegrationTest {
         UUID key = UUID.randomUUID();
         String token = fx.qr(student);
         ScanResult first = verification.verify(staff.principal(), key, mess, token);
-        clock.advance(Duration.ofMinutes(5)); // even after the token expired, the replay returns the original
+        clock.advance(Duration.ofMinutes(5)); // later, the replay returns the original
         ScanResult replay = verification.verify(staff.principal(), key, mess, token);
         assertThat(first.decision()).isEqualTo("GRANTED");
         assertThat(replay.decision()).isEqualTo("GRANTED");
@@ -214,7 +219,7 @@ class VerificationIT extends IntegrationTest {
         assertThat(fx.used(student)).isEqualTo(1);
         assertThat(fx.count("scan_attempt")).isEqualTo(1);
 
-        String other = fx.qr(student);
+        String other = fx.qr(fx.student("QU27-0909"));
         assertThatThrownBy(() -> verification.verify(staff.principal(), key, mess, other))
                 .isInstanceOfSatisfying(ApiException.class, e -> {
                     assertThat(e.status()).isEqualTo(HttpStatus.CONFLICT);
@@ -245,8 +250,11 @@ class VerificationIT extends IntegrationTest {
         ScanResult unknown = scan(staff, mess, "QA1:" + "A".repeat(43));
         assertThat(unknown.reasonCode()).isEqualTo("QR_INVALID");
 
-        String token = fx.qr(student);
-        clock.advance(Duration.ofSeconds(45));
+        // Only codes issued before codes became permanent have an expiry.
+        byte[] old = Tokens.randomBytes(32);
+        fx.jdbc().sql("insert into qr_token (token_hash, student_id, epoch, issued_at, expires_at) values (?, ?, 0, ?, ?)")
+                .params(Tokens.sha256(old), student.id(), Timestamp.from(clock.instant().minusSeconds(45)), Timestamp.from(clock.instant())).update();
+        String token = "QA1:" + Tokens.base64Url(old);
         ScanResult expired = scan(staff, mess, token);
         assertThat(expired.reasonCode()).isEqualTo("QR_EXPIRED");
         assertThat(expired.student()).isNull();
@@ -257,6 +265,22 @@ class VerificationIT extends IntegrationTest {
         assertThat(revoked.reasonCode()).isEqualTo("QR_REVOKED");
         assertThat(revoked.student()).isNull();
         assertThat(fx.used(student)).isZero();
+    }
+
+    @Test
+    @DisplayName("A student's QR code is permanent and unique to them until it is reset")
+    void permanentCode() {
+        clock.set(at(BASE_DATE, "08:20"));
+        String code = fx.qr(student);
+        assertThat(fx.qr(fx.student("QU27-0910"))).isNotEqualTo(code);
+        clock.advance(Duration.ofDays(1));
+        assertThat(fx.qr(student)).isEqualTo(code);
+        assertThat(scan(staff, mess, code).decision()).isEqualTo("GRANTED");
+        clock.advance(Duration.ofDays(2000));
+        qrTokens.cleanup();
+        assertThat(fx.qr(student)).isEqualTo(code);
+        assertThat(scan(staff, mess, code).reasonCode()).isNotIn("QR_INVALID", "QR_EXPIRED", "QR_REVOKED");
+        assertThat(fx.jdbc().sql("select count(*) from qr_token where student_id = ?").param(student.id()).query(Long.class).single()).isEqualTo(1);
     }
 
     @Test

@@ -78,6 +78,9 @@ qa:
   cookies:
     secure: ${QA_COOKIE_SECURE:true}
   qr:
+    # Every student's permanent code derives from this key: changing it changes every code.
+    secret: ${QA_QR_SECRET:}
+    # How often an open app asks again, to pick up a code reset by an administrator.
     ttl: ${QA_QR_TTL:45s}
     cleanup-grace: ${QA_QR_CLEANUP_GRACE:10m}
   argon2:

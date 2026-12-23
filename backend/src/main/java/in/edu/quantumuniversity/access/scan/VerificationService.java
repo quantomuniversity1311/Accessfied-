@@ -85,7 +85,12 @@ public class VerificationService {
         }
     }
 
-    private record Token(UUID studentId, int epoch, Instant expiresAt) {}
+    /** expiresAt is null for a permanent code. */
+    private record Token(UUID studentId, int epoch, Instant expiresAt) {
+        boolean expiredAt(Instant t) {
+            return expiresAt != null && !expiresAt.isAfter(t);
+        }
+    }
 
     private record Acct(UUID id, String role, String status, int authVersion) {}
 
@@ -95,7 +100,7 @@ public class VerificationService {
         // 1. Candidate student from the token hash (no lock yet).
         Token token = tokenHash.flatMap(h -> jdbc.sql("select student_id, epoch, expires_at from qr_token where token_hash = ?")
                 .param(h)
-                .query((rs, n) -> new Token(rs.getObject(1, UUID.class), rs.getInt(2), rs.getTimestamp(3).toInstant()))
+                .query((rs, n) -> new Token(rs.getObject(1, UUID.class), rs.getInt(2), rs.getTimestamp(3) == null ? null : rs.getTimestamp(3).toInstant()))
                 .optional()).orElse(null);
 
         // 2. Service guard row FOR SHARE (admin pause/archive takes it exclusively).
@@ -158,7 +163,7 @@ public class VerificationService {
         if (token == null) {
             return d.deny(ReasonCode.QR_INVALID, now);
         }
-        if (!token.expiresAt().isAfter(now)) {
+        if (token.expiredAt(now)) {
             return d.deny(ReasonCode.QR_EXPIRED, now);
         }
         Acct studentAcct = accts.stream().filter(a -> a.id().equals(token.studentId())).findFirst().orElse(null);
@@ -213,7 +218,7 @@ public class VerificationService {
 
         // 7. Fresh decision time after the quota lock: never silently switch windows.
         Instant decisionTime = clock.instant();
-        if (!token.expiresAt().isAfter(decisionTime)) {
+        if (token.expiredAt(decisionTime)) {
             return d.deny(ReasonCode.QR_EXPIRED, decisionTime);
         }
         if (!decisionTime.isBefore(active.endsAt()) || decisionTime.isBefore(active.startsAt())) {

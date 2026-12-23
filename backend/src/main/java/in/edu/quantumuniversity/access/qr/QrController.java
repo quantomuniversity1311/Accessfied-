@@ -21,7 +21,7 @@ public class QrController {
     }
 
     @PostMapping("/qr-token")
-    @Operation(summary = "Issue a short-lived QR token for the authenticated student (no-store)")
+    @Operation(summary = "The authenticated student's permanent QR token (no-store); it changes only when an administrator resets it")
     public ResponseEntity<QrTokenService.IssuedToken> issue(@AuthenticationPrincipal AccountPrincipal principal) {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore().cachePrivate()).header("Pragma", "no-cache")
                 .body(qr.issue(principal.accountId()));

@@ -167,14 +167,16 @@ public class StudentAdminService {
         return get(id);
     }
 
-    /** Increments qr_epoch under the account guard lock: every outstanding QR token stops verifying. */
+    /**
+     * Increments qr_epoch under the account guard lock: the old code stops verifying and the
+     * student gets a new permanent one. Old hashes stay, so a scan of an old copy is reported as revoked.
+     */
     @Transactional
     public void revokeQr(UUID actorId, UUID id) {
         jdbc.sql("select a.id from account a join student_profile p on p.account_id = a.id where a.id = ? for no key update of a")
                 .param(id).query(UUID.class).optional().orElseThrow(() -> ApiException.notFound("Student"));
         int epoch = jdbc.sql("update student_profile set qr_epoch = qr_epoch + 1 where account_id = ? returning qr_epoch")
                 .param(id).query(Integer.class).single();
-        jdbc.sql("delete from qr_token where student_id = ?").param(id).update();
         audit.record(actorId, "QR_REVOKED", "STUDENT", id, Map.of("epoch", epoch));
     }
 

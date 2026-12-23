@@ -24,7 +24,7 @@ test('student sees services and a live code; credentials stay in HttpOnly cookie
   await expect(page.getByText('Your services')).toBeVisible();
   await expect(page.getByText(STUDENT.name).first()).toBeVisible();
   await expect(page.getByTestId('qr-code').first()).toBeVisible();
-  await expect(page.getByText(/New code in \d+ s|s left/).first()).toBeVisible();
+  await expect(page.getByText('Your personal code').first()).toBeVisible();
   await page.screenshot(shot('02-student-home'));
 
   const stored = await page.evaluate(() => JSON.stringify({ local: { ...localStorage }, session: { ...sessionStorage } }));

@@ -22,7 +22,7 @@ public record QaProperties(
 
     public record Cookies(boolean secure) {}
 
-    public record Qr(Duration ttl, Duration cleanupGrace) {}
+    public record Qr(String secret, Duration ttl, Duration cleanupGrace) {}
 
     public record Argon2(int saltLength, int hashLength, int parallelism, int memoryKib, int iterations) {}
 

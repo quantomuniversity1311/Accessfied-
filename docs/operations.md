@@ -16,6 +16,7 @@ Copy `.env.example` to `infra/.env` and replace every value. Never commit the re
 | `QA_DB_USER` / `QA_DB_PASSWORD` | password yes | Least-privilege runtime role. It cannot UPDATE or DELETE audit events |
 | `QA_DB_NAME` | no (`quantum_access`) | Database name |
 | `QA_JWT_SECRET` | yes | HMAC key for access tokens, at least 32 bytes (`openssl rand -base64 48`). The API refuses to start with a shorter one |
+| `QA_QR_SECRET` | yes | HMAC key every student's permanent QR code derives from, at least 32 bytes, different from the JWT key. Back it up and don't rotate it casually: a new key gives every student a new code |
 | `QA_COOKIE_SECURE` | no (`true`) | Keep `true` behind HTTPS. Set `false` only for a plain-HTTP local trial |
 | `QA_BOOTSTRAP_ADMIN_LOGIN` / `QA_BOOTSTRAP_ADMIN_PASSWORD` | first start | Creates the first administrator on an empty database, who must change the password at first login. Remove both after first start |
 | `ADMIN_HOST` / `APP_HOST` | no | Host names Nginx routes to the admin dashboard and to the student/staff PWA |
@@ -28,8 +29,8 @@ Copy `.env.example` to `infra/.env` and replace every value. Never commit the re
 |---|---|---|
 | `QA_ACCESS_TTL` | `10m` | Access token lifetime (LLD p.11) |
 | `QA_REFRESH_TTL` | `7d` | Refresh token lifetime |
-| `QA_QR_TTL` | `45s` | QR code lifetime |
-| `QA_QR_CLEANUP_GRACE` | `10m` | How long expired QR hashes are kept before cleanup |
+| `QA_QR_TTL` | `45s` | How often an open student app asks for its code again, to pick up a reset. The code itself does not expire |
+| `QA_QR_CLEANUP_GRACE` | `10m` | How long hashes of old short-lived codes are kept before cleanup |
 | `QA_JWT_ISSUER` / `QA_JWT_AUDIENCE` | `quantum-access` / `quantum-access-clients` | JWT `iss` and `aud` |
 | `QA_ARGON2_MEMORY_KIB` / `QA_ARGON2_ITERATIONS` | `19456` / `2` | Argon2id cost. Calibrate on the production host (LLD p.18) |
 | `QA_DB_POOL_SIZE` | `30` | Connection pool size |
@@ -142,4 +143,4 @@ docker compose --env-file infra/.env -f infra/docker-compose.yml start api
   - service-day materialization, 00:05 IST, 14 days ahead;
   - refresh-session cleanup, 03:17 IST.
 - **Outage:** the app never treats a failed request as approval. Staff see amber "unknown" and fall back to the campus's manual procedure (LLD p.18). There is no override.
-- **Revocation:** from the student's page, revoke the QR (invalidates every outstanding code at once) or deactivate the account (also ends every session).
+- **Revocation:** from the student's page, reset the QR code (the old code stops at once, copies included, and the student gets a new permanent one) or deactivate the account (also ends every session).

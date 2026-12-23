@@ -89,7 +89,7 @@ export default function StudentPage({ params }: { params: Promise<{ id: string }
           s && (
             <>
               <Button variant="secondary" onClick={() => setConfirmReset(true)}><KeyRound aria-hidden /> Reset password</Button>
-              <Button variant="danger-outline" onClick={() => setConfirmRevoke(true)}><QrCode aria-hidden /> Revoke QR code</Button>
+              <Button variant="danger-outline" onClick={() => setConfirmRevoke(true)}><QrCode aria-hidden /> Reset QR code</Button>
             </>
           )
         }
@@ -143,13 +143,13 @@ export default function StudentPage({ params }: { params: Promise<{ id: string }
       <ConfirmDialog
         open={confirmRevoke}
         onOpenChange={setConfirmRevoke}
-        title="Revoke the current QR code?"
-        description="Any code on the student's screen stops working immediately. Their app fetches a new one automatically; nothing else changes."
-        confirmLabel="Revoke code"
+        title="Give this student a new QR code?"
+        description="The current code stops working at once, including screenshots and printed copies. The app shows the new code within a minute, and that one stays the same until you reset it again."
+        confirmLabel="Reset code"
         onConfirm={async () => {
           try {
             await call(() => api.POST("/api/v1/admin/students/{id}/revoke-qr", { params: { path: { id } } }));
-            toast.success("QR code revoked");
+            toast.success("QR code reset");
           } catch (e) {
             toast.error(errorMessage(e));
             throw e;

@@ -29,7 +29,7 @@ export const REASONS: Record<ReasonCode, ReasonCopy> = {
   OK: { tone: "granted", title: "Access granted", action: "Allow entry.", revealsIdentity: true },
   QR_INVALID: { tone: "denied", title: "Code not recognised", action: "Ask the student to open their QR in the app and try again.", revealsIdentity: false },
   QR_EXPIRED: { tone: "denied", title: "Code expired", action: "Ask the student to refresh their QR code.", revealsIdentity: false },
-  QR_REVOKED: { tone: "denied", title: "Code no longer valid", action: "Ask the student to refresh their QR code.", revealsIdentity: false },
+  QR_REVOKED: { tone: "denied", title: "Code no longer valid", action: "This code was replaced. Ask the student to open the current one in their app.", revealsIdentity: false },
   STUDENT_INACTIVE: { tone: "denied", title: "Student account inactive", action: "This student can't use the service. Refer them to the administration office.", revealsIdentity: true },
   SERVICE_NOT_ASSIGNED: { tone: "denied", title: "Not assigned to this service", action: "This student can't use the service. Refer them to the administration office.", revealsIdentity: true },
   SERVICE_DISABLED: { tone: "denied", title: "Service unavailable", action: "The service is currently paused.", revealsIdentity: true },

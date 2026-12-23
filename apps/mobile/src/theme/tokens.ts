@@ -33,7 +33,6 @@ export const light = {
 
   /** Quantum magenta: only for what is live right now. */
   live: '#E71F78',
-  countdownOff: '#DDE3EC',
 
   ok: '#0E7443',
   okTint: '#E5F5EC',
@@ -82,7 +81,6 @@ export const dark: Colors = {
   passInk2: '#BECBE3',
 
   live: '#FF5C9E',
-  countdownOff: '#34445F',
 
   ok: '#5FD39A',
   okTint: '#12302A',

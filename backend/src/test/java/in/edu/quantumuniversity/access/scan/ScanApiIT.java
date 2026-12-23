@@ -93,7 +93,7 @@ class ScanApiIT extends IntegrationTest {
         mvc.perform(nativeClient(post("/api/v1/scans/verify"), staffToken).header("Idempotency-Key", key)
                 .contentType(MediaType.APPLICATION_JSON).content(body)).andExpect(status().isOk());
         mvc.perform(nativeClient(post("/api/v1/scans/verify"), staffToken).header("Idempotency-Key", key)
-                        .contentType(MediaType.APPLICATION_JSON).content("{\"serviceId\":\"" + mess + "\",\"qrToken\":\"" + qr() + "\"}"))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"serviceId\":\"" + mess + "\",\"qrToken\":\"" + fx.qr(fx.student("QU27-0778")) + "\"}"))
                 .andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("IDEMPOTENCY_CONFLICT"));
     }
 
@@ -171,7 +171,6 @@ class ScanApiIT extends IntegrationTest {
         fx.entitleStaff(other, mess);
         String otherToken = loginNative(mvc, "QS-0002", Fixtures.PASSWORD);
 
-        String expiredCode = qr();
         String granted = scanId(staffToken, qr());
         mvc.perform(nativeClient(get("/api/v1/scans/" + granted + "/student-photo"), staffToken))
                 .andExpect(status().isOk())
@@ -182,10 +181,11 @@ class ScanApiIT extends IntegrationTest {
         // Students can't use the staff endpoint at all.
         mvc.perform(nativeClient(get("/api/v1/scans/" + granted + "/student-photo"), studentToken)).andExpect(status().isForbidden());
 
-        // An expired code does not reveal whose it was, so neither does the photo endpoint.
-        clock.advance(Duration.ofSeconds(46));
-        String expired = scanId(staffToken, expiredCode);
-        mvc.perform(nativeClient(get("/api/v1/scans/" + expired + "/student-photo"), staffToken)).andExpect(status().isNotFound());
+        // A revoked code does not reveal whose it was, so neither does the photo endpoint.
+        String oldCode = qr();
+        fx.jdbc().sql("update student_profile set qr_epoch = qr_epoch + 1 where account_id = ?").param(student.id()).update();
+        String revoked = scanId(staffToken, oldCode);
+        mvc.perform(nativeClient(get("/api/v1/scans/" + revoked + "/student-photo"), staffToken)).andExpect(status().isNotFound());
 
         // After the short window the photo is gone, even for the staff member who scanned.
         clock.advance(Duration.ofMinutes(10));

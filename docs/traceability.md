@@ -53,7 +53,7 @@ Test references:
 |---|---|---|---|
 | Login; role comes from the server; no role picker | `(auth)/login.tsx`, `store/auth.ts` | mobile-jest "login: the server decides the side" (3 tests); pwa-e2e | Verified |
 | Student home: name, ID, QR shortcut, active services, next session | `student/(tabs)/index.tsx` | mobile-jest "opens the student side…"; pwa-e2e screenshot | Verified |
-| QR: high contrast, countdown, refresh before expiry while in the foreground, hidden when unavailable | `api/qrToken.ts`, `PassCard`, `qr.tsx`, `qr-full.tsx` | mobile-jest "student code loop", "shows no code while offline"; pwa-e2e (live code) | Verified |
+| QR: high contrast, hidden when unavailable (countdown and refresh removed with permanent codes, 2026-12-23) | `api/qrToken.ts`, `PassCard`, `qr.tsx`, `qr-full.tsx` | mobile-jest "student code loop", "shows no code while offline"; pwa-e2e (live code) | Verified |
 | Services and detail: timings, status, remaining quota, next opening | `services.tsx`, `service/[id].tsx` | mobile-jest mapping tests; `ScanApiIT.studentReadModels` | Verified |
 | Student history: own scans, service/date filters, decision and reason | `student/(tabs)/history.tsx`, `GET /me/scans` | `ScanApiIT.studentReadModels` (own-only); page load in pwa-e2e | Verified (API); UI by page load |
 | Profile: change password, logout | `profile.tsx`, `change-password.tsx` | mobile-jest forced change; session-end test | Verified |
@@ -94,8 +94,8 @@ Test references:
 |---|---|---|---|
 | Admin provisioning with temporary password and forced change | `StudentService`, `StaffService` | `AuthSecurityIT.forcedPasswordChange`; mobile-jest forced change | Verified |
 | 10-minute JWT (iss, aud, sub, auth_version); rotating hashed 7-day refresh, revoke family on reuse, reset or deactivation; recheck status on every request | `auth/*` | `AuthSecurityIT.refreshRotationAndReuse`, `deactivationKillsSessions` | Verified |
-| QR issuance: active student with password set, rate limit, 32 random bytes, `QA1:` base64url, SHA-256 stored, 45 s TTL, returns serverTime | `QrTokenService` | `QrTokenFormatTest`; mobile-jest QR loop | Verified |
-| Refresh about 10 s before expiry, foreground only; no client-clock trust; no QR in storage | `api/qrToken.ts`, `serverClock.ts` | mobile-jest | Verified |
+| QR issuance: active student with password set, rate limit, 32 bytes, `QA1:` base64url, SHA-256 stored, returns serverTime. **Changed by owner decision 2026-12-23:** one permanent code per student instead of a 45 s TTL | `QrTokenService`, `V3__permanent_student_qr.sql` | `VerificationIT.permanentCode`; mobile-jest QR loop | Verified |
+| Periodic check for a reset code (was: refresh before expiry), foreground only; no client-clock trust; no QR in storage | `api/qrToken.ts`, `serverClock.ts` | mobile-jest | Verified |
 | Resolve and revoke: format, hash, expiry, epoch, active account; revoke bumps the epoch | `QrTokenService`, `/admin/students/{id}/revoke-qr` | `VerificationIT.invalidCredentials`, `revokeOrderedWithScan` | Verified |
 | Web Secure/HttpOnly/SameSite cookies and CSRF; native bearer | `AuthCookies`, `SecurityConfig` | `AuthSecurityIT.browserLoginCookiesAndCsrf`; pwa-e2e cookie check | Verified |
 

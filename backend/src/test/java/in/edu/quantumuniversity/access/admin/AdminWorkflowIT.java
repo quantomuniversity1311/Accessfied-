@@ -135,7 +135,7 @@ class AdminWorkflowIT extends IntegrationTest {
         mvc.perform(nativeClient(get("/api/v1/admin/students"), admin).param("q", "0001")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.total").value(1)).andExpect(jsonPath("$.items[0].studentId").value("000123"));
 
-        // Revoke QR: tokens issued before revocation stop verifying.
+        // Reset QR: the old code stops verifying and the student gets a different permanent one.
         UUID mess = fx.mess(BASE_DATE.minusDays(7));
         Person staff = fx.staff("QS-0001");
         fx.entitleStaff(staff, mess);
@@ -146,7 +146,10 @@ class AdminWorkflowIT extends IntegrationTest {
         mvc.perform(nativeClient(post("/api/v1/admin/students/" + id + "/revoke-qr"), admin)).andExpect(status().isNoContent());
         clock.set(at(BASE_DATE, "08:30"));
         admin = loginNative(mvc, "admin", Fixtures.PASSWORD); // access tokens are short-lived on the server clock
-        assertThat(verification.verify(staff.principal(), UUID.randomUUID(), mess, token).reasonCode()).isIn("QR_REVOKED", "QR_INVALID");
+        assertThat(verification.verify(staff.principal(), UUID.randomUUID(), mess, token).reasonCode()).isEqualTo("QR_REVOKED");
+        String replacement = fx.qr(new Person(UUID.fromString(id), "000123", in.edu.quantumuniversity.access.auth.Role.STUDENT, 0));
+        assertThat(replacement).isNotEqualTo(token);
+        assertThat(verification.verify(staff.principal(), UUID.randomUUID(), mess, replacement).decision()).isEqualTo("GRANTED");
 
         MvcResult reset = mvc.perform(nativeClient(post("/api/v1/admin/students/" + id + "/reset-password"), admin)).andExpect(status().isOk()).andReturn();
         String temp2 = json(reset, "$.temporaryPassword");
