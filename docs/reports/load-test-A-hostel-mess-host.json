@@ -1,0 +1,85 @@
+{
+  "tool": "infra/loadtest/scan-load.mjs",
+  "base": "http://127.0.0.1:8080",
+  "startedAt": "2026-12-22T11:45:03.365Z",
+  "finishedAt": "2026-12-22T11:52:40.319Z",
+  "node": "v24.19.0",
+  "target": {
+    "rate": 100,
+    "durationSeconds": 300,
+    "scans": 30000,
+    "p95BudgetMs": 500
+  },
+  "achievedRate": 100,
+  "latencyMs": {
+    "p50": 26,
+    "p90": 56.7,
+    "p95": 100.8,
+    "p99": 339.3,
+    "max": 767.4
+  },
+  "maxSendLagMs": 71.1,
+  "httpStatuses": {
+    "200": 30000
+  },
+  "decisions": {
+    "HOSTEL GRANTED OK": 15000,
+    "MESS DENIED LIMIT_REACHED": 15000
+  },
+  "failures": 0,
+  "qrRefreshStatuses": {
+    "200": 1951
+  },
+  "loginBurst": {
+    "atSecond": 60,
+    "logins": 200,
+    "statuses": {
+      "200": 143,
+      "503": 57
+    },
+    "latencyMs": {
+      "p50": 7779.6,
+      "p95": 10589.3,
+      "max": 10840.1
+    }
+  },
+  "extraGrants": 0,
+  "limitedWindowsChecked": 0,
+  "reconciliation": {
+    "HOSTEL": {
+      "serverDelta": {
+        "granted": 15000,
+        "denied": 0
+      },
+      "clientSaw": {
+        "granted": 15000,
+        "denied": 0
+      },
+      "matches": true
+    },
+    "MESS": {
+      "serverDelta": {
+        "granted": 0,
+        "denied": 15000
+      },
+      "clientSaw": {
+        "granted": 0,
+        "denied": 15000
+      },
+      "matches": true
+    }
+  },
+  "students": 200,
+  "staffSessions": 4,
+  "services": [
+    "HOSTEL",
+    "MESS"
+  ],
+  "checks": {
+    "p95Under500ms": true,
+    "noFailedRequests": true,
+    "noExtraGrants": true,
+    "noLostRecords": true
+  },
+  "passed": true
+}

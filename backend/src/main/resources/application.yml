@@ -1,0 +1,107 @@
+spring:
+  application:
+    name: quantum-access-api
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${QA_DB_URL:jdbc:postgresql://localhost:5432/quantum_access}
+    username: ${QA_DB_USER:qa_app}
+    # No default: a deployment must supply it (infra/.env). Local development sets it in application-dev.yml.
+    password: ${QA_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${QA_DB_POOL_SIZE:30}
+      connection-timeout: 3000
+      validation-timeout: 2000
+  flyway:
+    enabled: true
+    user: ${QA_DB_OWNER_USER:${QA_DB_USER:qa_app}}
+    password: ${QA_DB_OWNER_PASSWORD:${QA_DB_PASSWORD}}
+    placeholders:
+      appRole: ${QA_DB_APP_ROLE:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+  jackson:
+    default-property-inclusion: always
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: native
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+  tomcat:
+    max-swallow-size: 12MB
+    connection-timeout: 10s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+springdoc:
+  api-docs:
+    enabled: ${QA_API_DOCS:false}
+  swagger-ui:
+    enabled: ${QA_API_DOCS:false}
+  default-produces-media-type: application/json
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: WARN
+  pattern:
+    correlation: "[%X{correlationId:-}] "
+
+qa:
+  jwt:
+    secret: ${QA_JWT_SECRET:}
+    issuer: ${QA_JWT_ISSUER:quantum-access}
+    audience: ${QA_JWT_AUDIENCE:quantum-access-clients}
+    access-ttl: ${QA_ACCESS_TTL:10m}
+  refresh-ttl: ${QA_REFRESH_TTL:7d}
+  cookies:
+    secure: ${QA_COOKIE_SECURE:true}
+  qr:
+    ttl: ${QA_QR_TTL:45s}
+    cleanup-grace: ${QA_QR_CLEANUP_GRACE:10m}
+  argon2:
+    salt-length: 16
+    hash-length: 32
+    parallelism: 1
+    memory-kib: ${QA_ARGON2_MEMORY_KIB:19456}
+    iterations: ${QA_ARGON2_ITERATIONS:2}
+  rate-limit:
+    login-per-account: 10
+    login-per-ip: 60
+    login-window: 15m
+    qr-per-student: 12
+    qr-window: 1m
+  photos:
+    dir: ${QA_PHOTO_DIR:./data/photos}
+    max-bytes: 2097152
+  bootstrap:
+    admin-login: ${QA_BOOTSTRAP_ADMIN_LOGIN:}
+    admin-password: ${QA_BOOTSTRAP_ADMIN_PASSWORD:}
+  import-limits:
+    max-bytes: 10485760
+    max-rows: 10000
+  reports:
+    max-range-days: 93
+    max-export-rows: 100000
+  materialize-days: 14

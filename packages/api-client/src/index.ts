@@ -1,0 +1,27 @@
+export { createQaClient, call } from "./client.ts";
+export type { QaClient, QaClientOptions, AuthMode, TokenStore, StoredTokens } from "./client.ts";
+export { ApiError, toApiError } from "./errors.ts";
+export type { ErrorEnvelope } from "./errors.ts";
+export { REASONS, reasonCopy, UNKNOWN_OUTCOME, STAFF_FORBIDDEN } from "./reasons.ts";
+export type { ReasonCode, ReasonCopy, Tone } from "./reasons.ts";
+export type { paths, components } from "./schema";
+export * from "./time.ts";
+
+import type { components } from "./schema";
+type S = components["schemas"];
+export type MeView = S["MeView"];
+export type ScanResult = S["ScanResult"];
+export type ServiceStatus = S["ServiceStatus"];
+export type SessionStatus = S["SessionStatus"];
+export type ScanRow = S["ScanRow"];
+export type StudentSummary = S["StudentSummary"];
+export type StudentDetail = S["StudentDetail"];
+export type StaffSummary = S["StaffSummary"];
+export type StaffDetail = S["StaffDetail"];
+export type ServiceSummary = S["ServiceSummary"];
+export type RevisionView = S["RevisionView"];
+export type RuleInput = S["RuleInput"];
+export type AuditEvent = S["AuditEvent"];
+export type Summary = S["Summary"];
+export type Assignment = S["Assignment"];
+export type IssuedToken = S["IssuedToken"];

@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "@fontsource-variable/red-hat-display";
+@import "@fontsource-variable/red-hat-text";
+
+/* Quantum Access tokens: the same values as the mobile app (apps/mobile/src/theme/tokens.ts). */
+@theme {
+  --font-sans: "Red Hat Text Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Red Hat Display Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: #F5F6F8;
+  --color-surface: #FFFFFF;
+  --color-sunken: #ECEFF4;
+  --color-line: #E2E6ED;
+  --color-line-strong: #C5CDDA;
+  --color-outline: #7F8CA3;
+
+  --color-ink: #0E1C36;
+  --color-ink-2: #4A5872;
+  --color-ink-3: #5C6880;
+
+  --color-primary: #10254A;
+  --color-primary-hover: #1A3363;
+  --color-on-primary: #FFFFFF;
+  --color-tint: #E8EDF6;
+  --color-on-tint: #10254A;
+
+  /* Quantum magenta: only for what is live right now and the focus ring. */
+  --color-live: #E71F78;
+  --color-live-ink: #B3125A;
+
+  --color-ok: #0E7443;
+  --color-ok-tint: #E3F3EA;
+  --color-no: #B0211A;
+  --color-no-tint: #FBE7E5;
+  --color-warn: #855000;
+  --color-warn-tint: #FFF0D2;
+
+  --radius-control: 10px;
+  --radius-card: 14px;
+
+  --shadow-card: 0 1px 2px rgb(14 28 54 / 0.06), 0 1px 1px rgb(14 28 54 / 0.03);
+  --shadow-pop: 0 12px 32px -8px rgb(14 28 54 / 0.24), 0 2px 6px rgb(14 28 54 / 0.08);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-live);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-tint);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in { from { opacity: 0; transform: translate(-50%, -48%) scale(0.98); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@keyframes sheet-in { from { transform: translateX(24px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }

@@ -1,0 +1,96 @@
+{
+  "tool": "infra/loadtest/scan-load.mjs",
+  "base": "http://127.0.0.1:8080",
+  "startedAt": "2026-12-22T11:56:28.949Z",
+  "finishedAt": "2026-12-22T12:04:37.600Z",
+  "node": "v24.19.0",
+  "target": {
+    "rate": 100,
+    "durationSeconds": 300,
+    "scans": 30000,
+    "p95BudgetMs": 500
+  },
+  "achievedRate": 100,
+  "latencyMs": {
+    "p50": 240,
+    "p90": 9394,
+    "p95": 29723.4,
+    "p99": 47545.9,
+    "max": 50254.3
+  },
+  "maxSendLagMs": 176,
+  "httpStatuses": {
+    "200": 16530,
+    "500": 1938,
+    "503": 154,
+    "network:ECONNREFUSED": 10224,
+    "network:UND_ERR_SOCKET": 1154
+  },
+  "decisions": {
+    "TRANSPORT GRANTED OK": 200,
+    "PARKING GRANTED OK": 800,
+    "TRANSPORT DENIED LIMIT_REACHED": 5846,
+    "PARKING DENIED LIMIT_REACHED": 4912,
+    "PARKING DENIED QR_EXPIRED": 2502,
+    "TRANSPORT DENIED QR_EXPIRED": 2270
+  },
+  "failures": 13470,
+  "qrRefreshStatuses": {
+    "200": 1180,
+    "500": 126,
+    "503": 3,
+    "network:ECONNREFUSED": 655,
+    "network:UND_ERR_SOCKET": 71
+  },
+  "loginBurst": {
+    "atSecond": 60,
+    "logins": 200,
+    "statuses": {
+      "network:ECONNREFUSED": 200
+    },
+    "latencyMs": {
+      "p50": 102.4,
+      "p95": 136.5,
+      "max": 152.1
+    }
+  },
+  "extraGrants": 0,
+  "limitedWindowsChecked": 400,
+  "reconciliation": {
+    "TRANSPORT": {
+      "serverDelta": {
+        "granted": 200,
+        "denied": 8116
+      },
+      "clientSaw": {
+        "granted": 200,
+        "denied": 8116
+      },
+      "matches": true
+    },
+    "PARKING": {
+      "serverDelta": {
+        "granted": 800,
+        "denied": 7414
+      },
+      "clientSaw": {
+        "granted": 800,
+        "denied": 7414
+      },
+      "matches": true
+    }
+  },
+  "students": 200,
+  "staffSessions": 4,
+  "services": [
+    "TRANSPORT",
+    "PARKING"
+  ],
+  "checks": {
+    "p95Under500ms": false,
+    "noFailedRequests": false,
+    "noExtraGrants": true,
+    "noLostRecords": true
+  },
+  "passed": false
+}

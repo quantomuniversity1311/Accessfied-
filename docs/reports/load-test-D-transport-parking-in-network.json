@@ -1,0 +1,86 @@
+{
+  "tool": "infra/loadtest/scan-load.mjs",
+  "base": "http://api:8080",
+  "startedAt": "2026-12-22T12:36:23.068Z",
+  "finishedAt": "2026-12-22T12:43:23.979Z",
+  "node": "v24.24.0",
+  "target": {
+    "rate": 100,
+    "durationSeconds": 300,
+    "scans": 30000,
+    "p95BudgetMs": 500
+  },
+  "achievedRate": 100,
+  "latencyMs": {
+    "p50": 21.2,
+    "p90": 254.6,
+    "p95": 451.2,
+    "p99": 1116.8,
+    "max": 3685.2
+  },
+  "maxSendLagMs": 621.8,
+  "httpStatuses": {
+    "200": 29994,
+    "503": 6
+  },
+  "decisions": {
+    "TRANSPORT DENIED LIMIT_REACHED": 14999,
+    "PARKING DENIED LIMIT_REACHED": 14995
+  },
+  "failures": 6,
+  "qrRefreshStatuses": {
+    "200": 1940
+  },
+  "loginBurst": {
+    "atSecond": 60,
+    "logins": 200,
+    "statuses": {
+      "200": 79,
+      "503": 121
+    },
+    "latencyMs": {
+      "p50": 10420.6,
+      "p95": 10942.4,
+      "max": 11400.4
+    }
+  },
+  "extraGrants": 0,
+  "limitedWindowsChecked": 0,
+  "reconciliation": {
+    "TRANSPORT": {
+      "serverDelta": {
+        "granted": 0,
+        "denied": 14999
+      },
+      "clientSaw": {
+        "granted": 0,
+        "denied": 14999
+      },
+      "matches": true
+    },
+    "PARKING": {
+      "serverDelta": {
+        "granted": 0,
+        "denied": 14995
+      },
+      "clientSaw": {
+        "granted": 0,
+        "denied": 14995
+      },
+      "matches": true
+    }
+  },
+  "students": 200,
+  "staffSessions": 4,
+  "services": [
+    "TRANSPORT",
+    "PARKING"
+  ],
+  "checks": {
+    "p95Under500ms": true,
+    "noFailedRequests": false,
+    "noExtraGrants": true,
+    "noLostRecords": true
+  },
+  "passed": false
+}

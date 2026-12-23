@@ -1,0 +1,20 @@
+# Local development only. Never use these values in staging or production.
+spring:
+  datasource:
+    password: ${QA_DB_PASSWORD:qa_app_dev_password}
+  flyway:
+    password: ${QA_DB_OWNER_PASSWORD:${QA_DB_PASSWORD:qa_app_dev_password}}
+qa:
+  jwt:
+    secret: ${QA_JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+  cookies:
+    secure: ${QA_COOKIE_SECURE:false}
+  argon2:
+    memory-kib: 19456
+  rate-limit:
+    login-per-ip: 1000
+springdoc:
+  api-docs:
+    enabled: ${QA_API_DOCS:true}
+  swagger-ui:
+    enabled: ${QA_API_DOCS:true}

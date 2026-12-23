@@ -1,0 +1,71 @@
+# Quantum Access: single-host deployment (LLD p.18). Copy .env.example to .env and set every secret.
+#   docker compose --env-file .env -f infra/docker-compose.yml up -d --build
+name: quantum-access
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${QA_DB_NAME:-quantum_access}
+      POSTGRES_USER: ${POSTGRES_SUPERUSER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?set POSTGRES_SUPERUSER_PASSWORD}
+      QA_DB_OWNER_USER: ${QA_DB_OWNER_USER:-qa_owner}
+      QA_DB_OWNER_PASSWORD: ${QA_DB_OWNER_PASSWORD:?set QA_DB_OWNER_PASSWORD}
+      QA_DB_USER: ${QA_DB_USER:-qa_app}
+      QA_DB_PASSWORD: ${QA_DB_PASSWORD:?set QA_DB_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [backend]
+
+  api:
+    build: { context: ../backend, dockerfile: ../infra/docker/api.Dockerfile }
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      SPRING_PROFILES_ACTIVE: ${QA_PROFILES:-prod}
+      QA_DB_URL: jdbc:postgresql://db:5432/${QA_DB_NAME:-quantum_access}
+      QA_DB_USER: ${QA_DB_USER:-qa_app}
+      QA_DB_PASSWORD: ${QA_DB_PASSWORD}
+      QA_DB_OWNER_USER: ${QA_DB_OWNER_USER:-qa_owner}
+      QA_DB_OWNER_PASSWORD: ${QA_DB_OWNER_PASSWORD}
+      QA_DB_APP_ROLE: ${QA_DB_USER:-qa_app}
+      QA_JWT_SECRET: ${QA_JWT_SECRET:?set QA_JWT_SECRET (at least 32 random bytes)}
+      QA_COOKIE_SECURE: ${QA_COOKIE_SECURE:-true}
+      QA_BOOTSTRAP_ADMIN_LOGIN: ${QA_BOOTSTRAP_ADMIN_LOGIN:-}
+      QA_BOOTSTRAP_ADMIN_PASSWORD: ${QA_BOOTSTRAP_ADMIN_PASSWORD:-}
+      QA_API_DOCS: "false"
+    volumes:
+      - photos:/var/lib/quantum-access/photos
+    networks: [backend, edge]
+
+  admin:
+    build: { context: .., dockerfile: infra/docker/admin.Dockerfile }
+    restart: unless-stopped
+    depends_on: [api]
+    networks: [edge]
+
+  web:
+    build: { context: .., dockerfile: infra/docker/web.Dockerfile }
+    restart: unless-stopped
+    depends_on: [api, admin]
+    environment:
+      ADMIN_HOST: ${ADMIN_HOST:-admin.localhost}
+      APP_HOST: ${APP_HOST:-app.localhost}
+    ports:
+      - "${HTTP_PORT:-8088}:80"
+    networks: [edge]
+
+volumes:
+  db-data:
+  photos:
+
+networks:
+  backend: { internal: true }
+  edge:

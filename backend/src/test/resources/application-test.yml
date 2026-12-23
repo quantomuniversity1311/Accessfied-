@@ -1,0 +1,24 @@
+qa:
+  jwt:
+    secret: test-only-secret-0123456789abcdef0123456789
+  cookies:
+    secure: true
+  argon2:
+    memory-kib: 1024
+    iterations: 1
+  rate-limit:
+    login-per-account: 1000
+    login-per-ip: 100000
+    qr-per-student: 100000
+  photos:
+    dir: target/test-photos
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 40
+logging:
+  level:
+    SECURITY: WARN
+springdoc:
+  api-docs:
+    enabled: true

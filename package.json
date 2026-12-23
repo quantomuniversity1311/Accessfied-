@@ -1,0 +1,16 @@
+{
+  "name": "quantum-access-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/admin"
+  ],
+  "scripts": {
+    "gen:api": "npm run generate -w @quantum-access/api-client",
+    "dev:admin": "npm run dev -w @quantum-access/admin",
+    "build:admin": "npm run build -w @quantum-access/admin",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test:api-client": "npm test -w @quantum-access/api-client",
+    "test:e2e": "npm run test:e2e -w @quantum-access/admin"
+  }
+}

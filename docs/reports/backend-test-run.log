@@ -1,0 +1,187 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------< in.edu.quantumuniversity:quantum-access-api >-------------
+[INFO] Building Quantum Access API 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ quantum-access-api ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 10 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ quantum-access-api ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 86 source files with javac [debug parameters release 21] to target/classes
+[INFO] /src/src/main/java/in/edu/quantumuniversity/access/common/error/ApiException.java: Some input files use or override a deprecated API.
+[INFO] /src/src/main/java/in/edu/quantumuniversity/access/common/error/ApiException.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ quantum-access-api ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ quantum-access-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 13 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /src/src/test/java/in/edu/quantumuniversity/access/admin/AdminWorkflowIT.java: /src/src/test/java/in/edu/quantumuniversity/access/admin/AdminWorkflowIT.java uses or overrides a deprecated API.
+[INFO] /src/src/test/java/in/edu/quantumuniversity/access/admin/AdminWorkflowIT.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ quantum-access-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running in.edu.quantumuniversity.access.admin.AdminWorkflowIT
+12:15:06.852 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [in.edu.quantumuniversity.access.admin.AdminWorkflowIT]: AdminWorkflowIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+12:15:07.370 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+12:15:07.388 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+12:15:07.445 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+12:15:17.425 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+12:15:17.452 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is host.docker.internal
+12:15:17.677 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.8.0
+  API Version: 1.56
+  Operating System: Docker Desktop (containerized)
+  Total Memory: 3868 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+12:15:18.806 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+12:15:18.833 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+12:15:19.815 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: cbf74823ae6998c932b7c0834223ecb5ad683d7ce767f7da837fe3042bb234d3
+12:15:25.758 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT6.95168398S
+12:15:25.947 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+12:15:25.948 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+12:15:25.956 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+12:15:25.958 [main] INFO tc.postgres:18 -- Creating container for image: postgres:18
+12:15:26.313 [main] INFO tc.postgres:18 -- Container postgres:18 is starting: 26dbed6e395013f5eaf6ba816284fadc48a55d288a607cbee6fc07c16c4427df
+12:15:38.738 [main] INFO tc.postgres:18 -- Container postgres:18 started in PT12.780542247S
+12:15:38.741 [main] INFO tc.postgres:18 -- Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:55651/test?loggerLevel=OFF)
+12:15:39.627 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration in.edu.quantumuniversity.access.QuantumAccessApplication for test class in.edu.quantumuniversity.access.admin.AdminWorkflowIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-22T12:15:44.256Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.admin.AdminWorkflowIT       : Starting AdminWorkflowIT using Java 21.0.12.1 with PID 74 (started by root in /src)
+2026-12-22T12:15:44.261Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.admin.AdminWorkflowIT       : The following 1 profile is active: "test"
+2026-12-22T12:15:55.124Z  INFO 74 --- [quantum-access-api] [           main] [] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-22T12:15:56.245Z  INFO 74 --- [quantum-access-api] [           main] [] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1028 ms. Found 6 JPA repository interfaces.
+2026-12-22T12:16:02.019Z  INFO 74 --- [quantum-access-api] [           main] [] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://host.docker.internal:55651/test?loggerLevel=OFF (PostgreSQL 18.6)
+2026-12-22T12:16:02.340Z  INFO 74 --- [quantum-access-api] [           main] [] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-22T12:16:02.352Z  INFO 74 --- [quantum-access-api] [           main] [] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.113s)
+2026-12-22T12:16:02.399Z  INFO 74 --- [quantum-access-api] [           main] [] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-22T12:16:02.644Z  INFO 74 --- [quantum-access-api] [           main] [] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-22T12:16:02.794Z  INFO 74 --- [quantum-access-api] [           main] [] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - core schema"
+2026-12-22T12:16:03.095Z  INFO 74 --- [quantum-access-api] [           main] [] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - runtime role grants"
+2026-12-22T12:16:03.373Z  INFO 74 --- [quantum-access-api] [           main] [] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.239s)
+2026-12-22T12:16:04.311Z  INFO 74 --- [quantum-access-api] [           main] [] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-22T12:16:04.951Z  INFO 74 --- [quantum-access-api] [           main] [] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-22T12:16:09.198Z  INFO 74 --- [quantum-access-api] [           main] [] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-22T12:16:09.536Z  INFO 74 --- [quantum-access-api] [           main] [] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-22T12:16:09.769Z  INFO 74 --- [quantum-access-api] [           main] [] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5e1d3188
+2026-12-22T12:16:09.785Z  INFO 74 --- [quantum-access-api] [           main] [] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-22T12:16:10.394Z  INFO 74 --- [quantum-access-api] [           main] [] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://host.docker.internal:55651/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.6
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-22T12:16:18.108Z  INFO 74 --- [quantum-access-api] [           main] [] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-22T12:16:18.180Z  INFO 74 --- [quantum-access-api] [           main] [] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T12:16:20.944Z  INFO 74 --- [quantum-access-api] [           main] [] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-22T12:16:32.837Z  INFO 74 --- [quantum-access-api] [           main] [] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-22T12:16:32.838Z  INFO 74 --- [quantum-access-api] [           main] [] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-22T12:16:32.879Z  INFO 74 --- [quantum-access-api] [           main] [] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-22T12:16:32.899Z  INFO 74 --- [quantum-access-api] [           main] [] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 60 ms
+2026-12-22T12:16:33.611Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.admin.AdminWorkflowIT       : Started AdminWorkflowIT in 52.899 seconds (process running for 97.066)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-22T12:16:40.377Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 3fbc363a-c3a6-4ed9-92dc-f2ad7582e4e6
+2026-12-22T12:16:43.182Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 6def6fea-32f6-4d61-8fbe-e11ead7252f3
+2026-12-22T12:16:49.716Z  INFO 74 --- [quantum-access-api] [           main] [a2952822-379c-4f6f-976a-85a392e5d036] i.e.q.access.schedule.Materializer       : Materialized 13 service day(s) for service 57b8d734-610d-4961-a441-01fa7ab72f9d
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 105.9 s -- in in.edu.quantumuniversity.access.admin.AdminWorkflowIT
+[INFO] Running in.edu.quantumuniversity.access.auth.AuthSecurityIT
+2026-12-22T12:16:49.852Z  INFO 74 --- [quantum-access-api] [           main] [] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [in.edu.quantumuniversity.access.auth.AuthSecurityIT]: AuthSecurityIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-22T12:16:50.609Z  INFO 74 --- [quantum-access-api] [           main] [] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration in.edu.quantumuniversity.access.QuantumAccessApplication for test class in.edu.quantumuniversity.access.auth.AuthSecurityIT
+2026-12-22T12:16:51.025Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 28a6900f-eea9-4129-8c3b-b3aba19054a6
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.868 s -- in in.edu.quantumuniversity.access.auth.AuthSecurityIT
+[INFO] Running in.edu.quantumuniversity.access.auth.DatabaseUnavailableFilterTest
+2026-12-22T12:16:52.710Z ERROR 74 --- [quantum-access-api] [           main] [] i.e.q.a.auth.DatabaseUnavailableFilter   : Database unavailable during authentication: CannotGetJdbcConnectionException
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in in.edu.quantumuniversity.access.auth.DatabaseUnavailableFilterTest
+[INFO] Running in.edu.quantumuniversity.access.auth.RateLimiterTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in in.edu.quantumuniversity.access.auth.RateLimiterTest
+[INFO] Running in.edu.quantumuniversity.access.OpenApiExportIT
+2026-12-22T12:16:52.753Z  INFO 74 --- [quantum-access-api] [           main] [] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [in.edu.quantumuniversity.access.OpenApiExportIT]: OpenApiExportIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-22T12:16:53.278Z  INFO 74 --- [quantum-access-api] [           main] [] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration in.edu.quantumuniversity.access.QuantumAccessApplication for test class in.edu.quantumuniversity.access.OpenApiExportIT
+2026-12-22T12:16:59.383Z  INFO 74 --- [quantum-access-api] [           main] [57fc4a2b-0257-47ea-93cb-4f28319514b4] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 5947 ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.822 s -- in in.edu.quantumuniversity.access.OpenApiExportIT
+[INFO] Running in.edu.quantumuniversity.access.qr.QrTokenFormatTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in in.edu.quantumuniversity.access.qr.QrTokenFormatTest
+[INFO] Running in.edu.quantumuniversity.access.scan.ScanApiIT
+2026-12-22T12:16:59.627Z  INFO 74 --- [quantum-access-api] [           main] [] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [in.edu.quantumuniversity.access.scan.ScanApiIT]: ScanApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-22T12:17:00.706Z  INFO 74 --- [quantum-access-api] [           main] [] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration in.edu.quantumuniversity.access.QuantumAccessApplication for test class in.edu.quantumuniversity.access.scan.ScanApiIT
+2026-12-22T12:17:01.651Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 112e1436-8dbd-4145-b45e-0c6b451c583c
+2026-12-22T12:17:02.330Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 8aa3c5f8-da99-48f6-a369-2fb3f2899fcb
+2026-12-22T12:17:03.347Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service cea58bc3-4851-4bb6-b838-7f6811eea0ae
+2026-12-22T12:17:04.054Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 7b293e08-9fb5-4d51-b7d5-bb3cdb66bb7b
+2026-12-22T12:17:05.018Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 8abb3ec8-c010-4f45-b472-64bac8d34859
+2026-12-22T12:17:05.546Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 76aa0b4d-8610-43fe-bf1b-bd1af86e72bb
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.108 s -- in in.edu.quantumuniversity.access.scan.ScanApiIT
+[INFO] Running in.edu.quantumuniversity.access.scan.VerificationIT
+2026-12-22T12:17:05.735Z  INFO 74 --- [quantum-access-api] [           main] [] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [in.edu.quantumuniversity.access.scan.VerificationIT]: VerificationIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-22T12:17:05.852Z  INFO 74 --- [quantum-access-api] [           main] [] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration in.edu.quantumuniversity.access.QuantumAccessApplication for test class in.edu.quantumuniversity.access.scan.VerificationIT
+2026-12-22T12:17:06.336Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 72fc0af6-01ab-4430-b1b8-213545ba455e
+2026-12-22T12:17:06.935Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 140a5355-9a8b-4f60-8a2f-7f78ba7becde
+2026-12-22T12:17:07.449Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service a4fc6bbe-c911-4d00-8162-69d937fa533f
+2026-12-22T12:17:08.589Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 058a2277-9540-4364-be93-3df263a6b0a7
+2026-12-22T12:17:10.055Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service e956636c-7b2b-4497-9973-233b3d1109ab
+2026-12-22T12:17:10.280Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 91e1e97f-573f-487b-b10a-f3151c9806ca
+2026-12-22T12:17:10.425Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 21cabff0-7f8f-422c-b5f2-427afd662fb4
+2026-12-22T12:17:10.667Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 642d19e9-a823-4f12-b812-20a77527bd2b
+2026-12-22T12:17:11.847Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service b234ea20-0bc3-47d4-8c04-e47fb6d6ee2f
+2026-12-22T12:17:12.320Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 5d19fcce-faa4-49fa-be2d-7c5ac28da688
+2026-12-22T12:17:12.887Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service b2d7eb4e-a349-4678-921c-eb146917741f
+2026-12-22T12:17:13.498Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service e829e3d5-dea3-4684-a3d0-4b4ab998cf96
+2026-12-22T12:17:13.949Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 5c9659c8-8f3b-4135-bc8d-219ad5a47d92
+2026-12-22T12:17:14.759Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 1a059646-d80c-406a-880a-d260e7f6e7b6
+2026-12-22T12:17:16.913Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 51f5c07a-fd78-45f9-a615-5ba0d247caf4
+2026-12-22T12:17:18.525Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service cb2b3b40-10aa-4649-91c1-0acb0809cd18
+2026-12-22T12:17:18.676Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service ac418d8c-42a5-4065-acf3-cee32c705ce8
+2026-12-22T12:17:19.714Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 0f0005e3-92b8-473e-8d8a-232356383613
+2026-12-22T12:17:19.963Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 6657df7c-71ad-4cfc-818d-b7b29afe2870
+2026-12-22T12:17:20.578Z  INFO 74 --- [quantum-access-api] [           main] [] i.e.q.access.schedule.Materializer       : Materialized 14 service day(s) for service 3769f3fa-1393-4f92-b0de-c34e913f0bbc
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.92 s -- in in.edu.quantumuniversity.access.scan.VerificationIT
+[INFO] Running in.edu.quantumuniversity.access.schedule.ScheduleValidatorTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.069 s -- in in.edu.quantumuniversity.access.schedule.ScheduleValidatorTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 51, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ quantum-access-api ---
+[INFO] Building jar: /src/target/quantum-access-api.jar
+[INFO] 
+[INFO] --- spring-boot:4.2.1:repackage (repackage) @ quantum-access-api ---
+[INFO] Replacing main artifact /src/target/quantum-access-api.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /src/target/quantum-access-api.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  03:36 min
+[INFO] Finished at: 2026-12-22T12:17:44Z
+[INFO] ------------------------------------------------------------------------
