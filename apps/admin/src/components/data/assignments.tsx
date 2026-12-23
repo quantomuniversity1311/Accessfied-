@@ -8,6 +8,7 @@ import type { Assignment } from "@quantum-access/api-client";
 import { api, call, errorMessage } from "@/lib/api";
 import { addDays, campusDate, formatDate } from "@/lib/format";
 import { useServices } from "./hooks";
+import { ServiceTile } from "./service-icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
@@ -63,6 +64,7 @@ export function AssignmentList({ kind, accountId, assignments, queryKey, disable
           const pending = put.isPending && put.variables?.serviceId === s.id;
           return (
             <li key={s.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5">
+              <ServiceTile name={s.name} />
               <div className="min-w-0 flex-1">
                 <p className="flex flex-wrap items-center gap-2 font-medium text-ink">
                   {s.name}

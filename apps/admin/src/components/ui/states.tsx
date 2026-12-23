@@ -11,7 +11,7 @@ export function TableSkeleton({ rows = 6, cols = 4 }: { rows?: number; cols?: nu
   return (
     <div role="status" aria-label="Loading" className="divide-y divide-line">
       {Array.from({ length: rows }, (_, r) => (
-        <div key={r} className="flex gap-6 px-4 py-4">
+        <div key={r} className="flex gap-6 px-5 py-5">
           {Array.from({ length: cols }, (_, c) => (
             <Skeleton key={c} className={cn("h-4", c === 0 ? "w-40" : "w-24")} />
           ))}

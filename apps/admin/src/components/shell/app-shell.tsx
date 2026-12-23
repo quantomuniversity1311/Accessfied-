@@ -6,19 +6,30 @@ import { useState, type ReactNode } from "react";
 import {
   BarChart3, CalendarClock, ClipboardList, LayoutDashboard, LogOut, Menu, Settings, ShieldCheck, Users, UserCog, X,
 } from "lucide-react";
+import { Dialog as Drawer } from "radix-ui";
 import { cn } from "@/lib/utils";
 import { useLogout } from "@/lib/session";
 import type { MeView } from "@quantum-access/api-client";
 import { Brand } from "./brand";
 
 const NAV = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/students", label: "Students", icon: Users },
-  { href: "/services", label: "Services", icon: CalendarClock },
-  { href: "/staff", label: "Staff", icon: UserCog },
-  { href: "/reports", label: "Reports", icon: BarChart3 },
-  { href: "/audit", label: "Audit log", icon: ClipboardList },
-  { href: "/settings", label: "Settings", icon: Settings },
+  { group: null, items: [{ href: "/dashboard", label: "Dashboard", icon: LayoutDashboard }] },
+  {
+    group: "Manage",
+    items: [
+      { href: "/students", label: "Students", icon: Users },
+      { href: "/staff", label: "Staff", icon: UserCog },
+      { href: "/services", label: "Services", icon: CalendarClock },
+    ],
+  },
+  {
+    group: "Records",
+    items: [
+      { href: "/reports", label: "Reports", icon: BarChart3 },
+      { href: "/audit", label: "Audit log", icon: ClipboardList },
+    ],
+  },
+  { group: "System", items: [{ href: "/settings", label: "Settings", icon: Settings }] },
 ] as const;
 
 export function AppShell({ me, children }: { me: MeView; children: ReactNode }) {
@@ -27,26 +38,31 @@ export function AppShell({ me, children }: { me: MeView; children: ReactNode }) 
   const [open, setOpen] = useState(false);
 
   const nav = (
-    <nav aria-label="Main" className="flex flex-1 flex-col gap-0.5 px-3">
-      {NAV.map(({ href, label, icon: Icon }) => {
-        const active = pathname === href || pathname.startsWith(`${href}/`);
-        return (
-          <Link
-            key={href}
-            href={href}
-            onClick={() => setOpen(false)}
-            aria-current={active ? "page" : undefined}
-            className={cn(
-              "group relative flex h-10 items-center gap-3 rounded-lg px-3 text-[14.5px] font-medium transition-colors duration-150",
-              active ? "bg-white/10 text-white" : "text-[#B9C6DE] hover:bg-white/5 hover:text-white",
-            )}
-          >
-            {active && <span aria-hidden className="absolute inset-y-2 left-0 w-[3px] rounded-r bg-live" />}
-            <Icon className="size-[18px]" aria-hidden />
-            {label}
-          </Link>
-        );
-      })}
+    <nav aria-label="Main" className="flex flex-1 flex-col gap-5 overflow-y-auto px-3 py-1">
+      {NAV.map(({ group, items }) => (
+        <div key={group ?? "home"} className="flex flex-col gap-0.5">
+          {group && <p className="px-3 pb-1.5 text-xs font-medium text-on-primary-2">{group}</p>}
+          {items.map(({ href, label, icon: Icon }) => {
+            const active = pathname === href || pathname.startsWith(`${href}/`);
+            return (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => setOpen(false)}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "group relative flex h-11 items-center gap-3 rounded-lg px-3 lg:h-10 text-[14.5px] font-medium transition-colors duration-150",
+                  active ? "bg-white/10 text-white" : "text-on-primary-2 hover:bg-white/5 hover:text-white",
+                )}
+              >
+                {active && <span aria-hidden className="absolute inset-y-2 left-0 w-[3px] rounded-r bg-live" />}
+                <Icon className="size-[18px]" aria-hidden />
+                {label}
+              </Link>
+            );
+          })}
+        </div>
+      ))}
     </nav>
   );
 
@@ -58,11 +74,11 @@ export function AppShell({ me, children }: { me: MeView; children: ReactNode }) 
         </div>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold text-white">{me.profile?.fullName ?? me.loginId}</p>
-          <p className="truncate text-xs text-[#B9C6DE]">Administrator</p>
+          <p className="truncate text-xs text-on-primary-2">Administrator</p>
         </div>
         <button
           onClick={logout}
-          className="grid size-9 cursor-pointer place-items-center rounded-lg text-[#B9C6DE] hover:bg-white/10 hover:text-white"
+          className="grid size-9 cursor-pointer place-items-center rounded-lg text-on-primary-2 hover:bg-white/10 hover:text-white"
           aria-label="Log out"
           title="Log out"
         >
@@ -84,27 +100,28 @@ export function AppShell({ me, children }: { me: MeView; children: ReactNode }) 
         {account}
       </aside>
       {/* Mobile top bar + drawer */}
-      <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-surface px-4 lg:hidden">
-        <Brand />
-        <button className="grid size-10 cursor-pointer place-items-center rounded-lg hover:bg-sunken" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
-          <Menu className="size-5" aria-hidden />
-        </button>
-      </div>
-      {open && (
-        <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="absolute inset-0 bg-ink/40" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 flex w-72 flex-col bg-primary">
+      <Drawer.Root open={open} onOpenChange={setOpen}>
+        <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-surface px-4 lg:hidden">
+          <Brand />
+          <Drawer.Trigger className="grid size-10 cursor-pointer place-items-center rounded-lg hover:bg-sunken" aria-label="Open menu">
+            <Menu className="size-5" aria-hidden />
+          </Drawer.Trigger>
+        </div>
+        <Drawer.Portal>
+          <Drawer.Overlay className="fixed inset-0 z-40 bg-ink/40 data-[state=open]:animate-[fade-in_150ms_ease-out] lg:hidden" />
+          <Drawer.Content aria-describedby={undefined} className="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col bg-primary data-[state=open]:animate-[drawer-in_220ms_cubic-bezier(0.2,0.8,0.2,1)] lg:hidden">
+            <Drawer.Title className="sr-only">Menu</Drawer.Title>
             <div className="flex items-center justify-between px-6 py-5">
               <Brand inverse />
-              <button className="grid size-9 cursor-pointer place-items-center rounded-lg text-white hover:bg-white/10" aria-label="Close menu" onClick={() => setOpen(false)}>
+              <Drawer.Close className="grid size-10 cursor-pointer place-items-center rounded-lg text-white hover:bg-white/10" aria-label="Close menu">
                 <X className="size-5" aria-hidden />
-              </button>
+              </Drawer.Close>
             </div>
             {nav}
             {account}
-          </aside>
-        </div>
-      )}
+          </Drawer.Content>
+        </Drawer.Portal>
+      </Drawer.Root>
       <main id="main" className="mx-auto w-full max-w-[1280px] px-4 py-6 sm:px-6 lg:px-10 lg:py-9">{children}</main>
     </div>
   );

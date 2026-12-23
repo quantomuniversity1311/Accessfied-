@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
-import { Download, FileSpreadsheet, Filter } from "lucide-react";
+import { CalendarClock, Check, Download, FileSpreadsheet, Filter, ScanLine, X } from "lucide-react";
 import { toast } from "sonner";
 import { REASONS, reasonCopy } from "@quantum-access/api-client";
 import { api, ensureOk, errorMessage, get, qa } from "@/lib/api";
@@ -11,13 +11,15 @@ import { addDays, campusDate, formatDateTime, num } from "@/lib/format";
 import { downloadResponse } from "@/lib/utils";
 import { useServices } from "@/components/data/hooks";
 import { PageHeader } from "@/components/ui/page-header";
+import { Avatar } from "@/components/ui/avatar";
+import { StatCard } from "@/components/ui/stat-card";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input, Select } from "@/components/ui/input";
 import { DecisionBadge } from "@/components/ui/badge";
 import { Table, TD, TH, THead, TR } from "@/components/ui/table";
-import { EmptyState, ErrorState, Notice, Skeleton, TableSkeleton } from "@/components/ui/states";
+import { EmptyState, ErrorState, Notice, TableSkeleton } from "@/components/ui/states";
 
 interface Filters { from: string; to: string; serviceId: string; session: string; decision: string; reasonCode: string; studentId: string; staffId: string }
 
@@ -117,17 +119,10 @@ function Reports() {
       </Card>
 
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {[
-          { label: "Granted", value: s?.granted, cls: "text-ok" },
-          { label: "Denied", value: s?.denied, cls: "text-no" },
-          { label: "Total scans", value: s ? (s.granted ?? 0) + (s.denied ?? 0) : undefined, cls: "text-ink" },
-          { label: "Services with activity", value: s?.byService?.length, cls: "text-ink" },
-        ].map((k) => (
-          <div key={k.label} className="rounded-[var(--radius-card)] border border-line bg-surface p-4 shadow-[var(--shadow-card)]">
-            <p className="text-sm text-ink-2">{k.label}</p>
-            {s ? <p className={`tabular mt-1 font-display text-2xl font-bold ${k.cls}`}>{num(k.value)}</p> : <Skeleton className="mt-2 h-7 w-16" />}
-          </div>
-        ))}
+        <StatCard label="Granted" value={s && (s.granted ?? 0)} icon={Check} tone="ok" />
+        <StatCard label="Denied" value={s && (s.denied ?? 0)} icon={X} tone="no" />
+        <StatCard label="Total scans" value={s && (s.granted ?? 0) + (s.denied ?? 0)} icon={ScanLine} />
+        <StatCard label="Services with activity" value={s && (s.byService?.length ?? 0)} icon={CalendarClock} />
       </div>
       <p className="-mt-3 mb-4 text-[13px] text-ink-3">Totals cover the date range and service; the table below also applies the other filters.</p>
 
@@ -142,7 +137,12 @@ function Reports() {
                   {rows.map((r) => (
                     <TR key={r.id}>
                       <TD className="tabular whitespace-nowrap text-ink-2">{formatDateTime(r.scannedAt)}</TD>
-                      <TD>{r.studentId ? <><span className="font-medium">{r.studentName}</span><p className="font-mono text-xs text-ink-3">{r.studentId}</p></> : <span className="text-ink-3">Unidentified code</span>}</TD>
+                      <TD>
+                        <div className="flex items-center gap-3">
+                          <Avatar name={r.studentId ? r.studentName : undefined} />
+                          {r.studentId ? <div className="min-w-0"><p className="whitespace-nowrap font-medium">{r.studentName}</p><p className="font-mono text-xs text-ink-3">{r.studentId}</p></div> : <span className="text-ink-3">Unidentified code</span>}
+                        </div>
+                      </TD>
                       <TD>{r.serviceName}</TD>
                       <TD className="text-ink-2">{r.sessionName ?? "—"}</TD>
                       <TD>
@@ -155,7 +155,7 @@ function Reports() {
                   ))}
                 </tbody>
               </Table>
-              <div className="flex items-center justify-between border-t border-line px-4 py-3 text-sm text-ink-2">
+              <div className="flex items-center justify-between border-t border-line px-5 py-3 text-sm text-ink-2">
                 <span aria-live="polite">Showing {num(rows.length)} scans</span>
                 {scans.hasNextPage && <Button variant="secondary" size="sm" loading={scans.isFetchingNextPage} onClick={() => scans.fetchNextPage()}>Load more</Button>}
               </div>

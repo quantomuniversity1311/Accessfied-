@@ -54,7 +54,7 @@ test("every admin screen loads without errors", async ({ page }) => {
   await login(page);
   // Track only after login: the login page's "am I signed in?" probe answers 401 by design.
   const errors = trackErrors(page);
-  await expect(page.getByRole("heading", { name: "Today" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Today", exact: true })).toBeVisible();
   await expect(page.getByText("Granted scans", { exact: true })).toBeVisible();
   await expect(page.getByRole("table", { name: "Recent scans" })).toBeVisible();
   await page.screenshot({ path: `${SHOTS}/02-dashboard.png`, fullPage: true });

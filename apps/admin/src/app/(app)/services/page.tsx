@@ -10,6 +10,7 @@ import { api, call, errorMessage, fieldErrors } from "@/lib/api";
 import { MODE_LABEL, num } from "@/lib/format";
 import { useServices } from "@/components/data/hooks";
 import { PageHeader } from "@/components/ui/page-header";
+import { ServiceTile } from "@/components/data/service-icon";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -50,8 +51,13 @@ export default function ServicesPage() {
                 {services.data.map((s) => (
                   <TR key={s.id}>
                     <TD>
-                      <Link href={`/services/${s.id}/schedule`} className="font-medium hover:underline">{s.name}</Link>
-                      <p className="font-mono text-xs text-ink-3">{s.code}</p>
+                      <div className="flex items-center gap-3">
+                        <ServiceTile name={s.name} />
+                        <div className="min-w-0">
+                          <Link href={`/services/${s.id}/schedule`} className="font-medium hover:underline">{s.name}</Link>
+                          <p className="font-mono text-xs text-ink-3">{s.code}</p>
+                        </div>
+                      </div>
                     </TD>
                     <TD>
                       {s.currentMode ? (

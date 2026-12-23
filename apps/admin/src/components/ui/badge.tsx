@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
+import { Check, X } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
@@ -30,5 +31,5 @@ export function StatusBadge({ status }: { status?: string }) {
 }
 
 export function DecisionBadge({ decision }: { decision?: string }) {
-  return decision === "GRANTED" ? <Badge tone="ok">Granted</Badge> : <Badge tone="no">Denied</Badge>;
+  return decision === "GRANTED" ? <Badge tone="ok"><Check className="size-3.5" strokeWidth={2.5} aria-hidden />Granted</Badge> : <Badge tone="no"><X className="size-3.5" strokeWidth={2.5} aria-hidden />Denied</Badge>;
 }

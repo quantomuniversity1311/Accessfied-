@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { api, call, errorMessage, fieldErrors, get } from "@/lib/api";
 import { formatDateTime } from "@/lib/format";
 import { PageHeader } from "@/components/ui/page-header";
+import { Avatar } from "@/components/ui/avatar";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";
@@ -57,6 +58,7 @@ export default function StaffMemberPage({ params }: { params: Promise<{ id: stri
     <>
       <PageHeader
         back={<Link href="/staff" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-2 hover:text-ink"><ArrowLeft className="size-4" aria-hidden /> Staff</Link>}
+        media={s && <Avatar name={s.fullName} size="lg" />}
         title={s ? s.fullName : <Skeleton className="h-8 w-64" />}
         description={s ? <span className="flex items-center gap-2"><span className="font-mono">{s.staffId}</span><StatusBadge status={s.status} /></span> : undefined}
         actions={s && <Button variant="secondary" onClick={() => setConfirmReset(true)}><KeyRound aria-hidden /> Reset password</Button>}

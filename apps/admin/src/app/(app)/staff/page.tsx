@@ -10,10 +10,12 @@ import { api, call, errorMessage, fieldErrors, get } from "@/lib/api";
 import { useDebounced } from "@/lib/use-debounced";
 import { num } from "@/lib/format";
 import { PageHeader } from "@/components/ui/page-header";
+import { Avatar } from "@/components/ui/avatar";
+import { ServiceTags } from "@/components/data/service-icon";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
-import { Badge, StatusBadge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/badge";
 import { Table, TD, TH, THead, TR } from "@/components/ui/table";
 import { EmptyState, ErrorState, Notice, TableSkeleton } from "@/components/ui/states";
 import { Pagination } from "@/components/ui/pagination";
@@ -68,10 +70,15 @@ export default function StaffPage() {
                 <THead><tr><TH>Name</TH><TH>Staff ID</TH><TH>Can scan</TH><TH className="text-right">Scans today</TH><TH>Status</TH></tr></THead>
                 <tbody>
                   {items.map((s) => (
-                    <TR key={s.accountId} className="hover:bg-sunken/50">
-                      <TD><Link href={`/staff/${s.accountId}`} className="font-medium hover:underline">{s.fullName}</Link>{s.email && <p className="text-xs text-ink-3">{s.email}</p>}</TD>
+                    <TR key={s.accountId}>
+                      <TD>
+                        <div className="flex items-center gap-3">
+                          <Avatar name={s.fullName} />
+                          <div className="min-w-0"><Link href={`/staff/${s.accountId}`} className="whitespace-nowrap font-medium hover:underline">{s.fullName}</Link>{s.email && <p className="text-xs text-ink-3">{s.email}</p>}</div>
+                        </div>
+                      </TD>
                       <TD className="font-mono text-[13.5px]">{s.staffId}</TD>
-                      <TD><div className="flex flex-wrap gap-1">{s.services?.length ? s.services.map((n) => <Badge key={n} tone="info">{n}</Badge>) : <span className="text-sm text-ink-3">None</span>}</div></TD>
+                      <TD><ServiceTags names={s.services} /></TD>
                       <TD className="tabular text-right">{num(s.scansToday)}</TD>
                       <TD><StatusBadge status={s.status} /></TD>
                     </TR>

@@ -11,10 +11,12 @@ import { useDebounced } from "@/lib/use-debounced";
 import { uuid } from "@/lib/utils";
 import { plural } from "@/lib/format";
 import { PageHeader } from "@/components/ui/page-header";
+import { Avatar } from "@/components/ui/avatar";
+import { ServiceTags } from "@/components/data/service-icon";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Input, Select } from "@/components/ui/input";
-import { Badge, StatusBadge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/badge";
 import { Table, TD, TH, THead, TR } from "@/components/ui/table";
 import { EmptyState, ErrorState, Notice, TableSkeleton } from "@/components/ui/states";
 import { Pagination } from "@/components/ui/pagination";
@@ -148,7 +150,7 @@ function Students() {
               </THead>
               <tbody>
                 {items.map((s) => (
-                  <TR key={s.accountId} className="hover:bg-sunken/50">
+                  <TR key={s.accountId}>
                     <TD>
                       <Checkbox
                         aria-label={`Select ${s.fullName}`}
@@ -162,14 +164,17 @@ function Students() {
                       />
                     </TD>
                     <TD>
-                      <Link href={`/students/${s.accountId}`} className="font-medium text-ink hover:underline">{s.fullName}</Link>
-                      {s.email && <p className="text-xs text-ink-3">{s.email}</p>}
+                      <div className="flex items-center gap-3">
+                        <Avatar name={s.fullName} />
+                        <div className="min-w-0">
+                          <Link href={`/students/${s.accountId}`} className="whitespace-nowrap font-medium text-ink hover:underline">{s.fullName}</Link>
+                          {s.email && <p className="text-xs text-ink-3">{s.email}</p>}
+                        </div>
+                      </div>
                     </TD>
                     <TD className="font-mono text-[13.5px]">{s.studentId}</TD>
                     <TD>
-                      <div className="flex flex-wrap gap-1">
-                        {s.services?.length ? s.services.map((n) => <Badge key={n} tone="info">{n}</Badge>) : <span className="text-sm text-ink-3">None</span>}
-                      </div>
+                      <ServiceTags names={s.services} />
                     </TD>
                     <TD><StatusBadge status={s.status} /></TD>
                   </TR>

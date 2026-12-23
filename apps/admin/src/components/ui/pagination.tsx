@@ -6,7 +6,7 @@ export function Pagination({ page, size, total, onPage }: { page: number; size: 
   const from = total === 0 ? 0 : page * size + 1;
   const to = Math.min(total, (page + 1) * size);
   return (
-    <nav aria-label="Pagination" className="flex items-center justify-between gap-4 border-t border-line px-4 py-3 text-sm text-ink-2">
+    <nav aria-label="Pagination" className="flex items-center justify-between gap-4 border-t border-line px-5 py-3 text-sm text-ink-2">
       <p className="tabular" aria-live="polite">
         {from.toLocaleString("en-IN")}–{to.toLocaleString("en-IN")} of {total.toLocaleString("en-IN")}
       </p>

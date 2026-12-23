@@ -115,7 +115,7 @@ export default function AuditPage() {
                   })}
                 </tbody>
               </Table>
-              <div className="flex items-center justify-between border-t border-line px-4 py-3 text-sm text-ink-2">
+              <div className="flex items-center justify-between border-t border-line px-5 py-3 text-sm text-ink-2">
                 <span aria-live="polite">Showing {num(rows.length)} events</span>
                 {events.hasNextPage && <Button variant="secondary" size="sm" loading={events.isFetchingNextPage} onClick={() => events.fetchNextPage()}>Load more</Button>}
               </div>

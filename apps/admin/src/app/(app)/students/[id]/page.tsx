@@ -9,6 +9,7 @@ import { reasonCopy } from "@quantum-access/api-client";
 import { api, call, errorMessage, fieldErrors, get } from "@/lib/api";
 import { addDays, campusDate, formatDateTime } from "@/lib/format";
 import { PageHeader } from "@/components/ui/page-header";
+import { Avatar } from "@/components/ui/avatar";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { DecisionBadge, StatusBadge } from "@/components/ui/badge";
@@ -81,6 +82,7 @@ export default function StudentPage({ params }: { params: Promise<{ id: string }
     <>
       <PageHeader
         back={<Link href="/students" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-2 hover:text-ink"><ArrowLeft className="size-4" aria-hidden /> Students</Link>}
+        media={s && <Avatar name={s.fullName} size="lg" />}
         title={s ? s.fullName : <Skeleton className="h-8 w-64" />}
         description={s ? <span className="flex items-center gap-2"><span className="font-mono">{s.studentId}</span><StatusBadge status={s.status} /></span> : undefined}
         actions={
@@ -265,7 +267,7 @@ function HistoryCard({ studentId }: { studentId?: string }) {
               {history.data.items.map((r) => (
                 <TR key={r.id}>
                   <TD className="tabular whitespace-nowrap text-ink-2">{formatDateTime(r.scannedAt)}</TD>
-                  <TD>{r.serviceName}{r.sessionName && <span className="text-ink-3"> · {r.sessionName}</span>}</TD>
+                  <TD><p>{r.serviceName}</p>{r.sessionName && <p className="text-xs text-ink-3">{r.sessionName}</p>}</TD>
                   <TD>
                     <DecisionBadge decision={r.decision} />
                     {r.decision !== "GRANTED" && <p className="mt-0.5 text-xs text-ink-2">{reasonCopy(r.reasonCode).title}</p>}
