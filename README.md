@@ -1,4 +1,4 @@
-# Quantum Access
+# Accessfied
 
 QR-based access to Quantum University services. Each student has one permanent QR code, which only an administrator can reset. Staff scan it
 for a service, and the server decides, atomically and exactly once, whether to grant access. Built

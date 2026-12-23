@@ -56,13 +56,13 @@ export default function Login() {
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[styles.fill, { backgroundColor: colors.bg }]}>
       <StatusBar style="light" />
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={styles.page} bounces={false}>
-        {/* The mark starts to the right of the university name at every width. */}
+        {/* The mark starts to the right of the app name at every width. */}
         <PassSurface style={[styles.header, { minHeight: insets.top + (height < 720 ? 210 : 290) }]} mark={{ size: 430, style: { left: Math.max(206, width - 178), top: -128 } }}>
           <View style={styles.headerInner}>
             <View style={styles.brand}>
               <BrandMark size={34} ink="#FFFFFF" tail={light.live} background={colors.pass} />
               <AppText variant="button" color="passInk">
-                Quantum University
+                Accessfied
               </AppText>
             </View>
             <AppText variant="hero" color="passInk" accessibilityRole="header">

@@ -59,7 +59,7 @@ export function LoginForm() {
       const session = await qa.login(loginId.trim(), password);
       if (session.account?.role !== "ADMIN") {
         await qa.logout();
-        setError("This dashboard is for administrators. Students and staff use the Quantum Access app.");
+        setError("This dashboard is for administrators. Students and staff use the Accessfied app.");
         return;
       }
       qc.setQueryData(["me"], session.account);
@@ -110,7 +110,7 @@ export function LoginForm() {
         <form onSubmit={onLogin} noValidate className="flex flex-col gap-5">
           <div>
             <h2 className="font-display text-[28px] font-bold text-ink">Log in</h2>
-            <p className="mt-1 text-ink-2">Quantum Access administration</p>
+            <p className="mt-1 text-ink-2">Accessfied administration</p>
           </div>
           {error && (
             <div ref={errorRef} tabIndex={-1} className="outline-none">

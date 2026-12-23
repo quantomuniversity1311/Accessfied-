@@ -1,4 +1,4 @@
-# Quantum Access: student and staff app
+# Accessfied: student and staff app
 
 One Expo app with two sides, for Android, iOS and the web (PWA). Students show a short-lived QR code
 to use university services. Staff scan it and see the server's committed decision: green, red, or

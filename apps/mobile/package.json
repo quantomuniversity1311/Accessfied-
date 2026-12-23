@@ -1,7 +1,7 @@
 {
   "name": "quantum-access",
   "version": "1.0.0",
-  "description": "Quantum Access for students and staff: one Expo app for Android, iOS and the web (PWA).",
+  "description": "Accessfied for students and staff: one Expo app for Android, iOS and the web (PWA).",
   "private": true,
   "main": "expo-router/entry",
   "engines": {

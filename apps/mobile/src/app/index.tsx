@@ -32,7 +32,7 @@ export default function Index() {
         <BrandMark size={76} ink="#FFFFFF" tail={light.live} background={light.pass} />
         <View style={styles.name}>
           <AppText variant="verdict" color="passInk" accessibilityRole="header">
-            Quantum University
+            Accessfied
           </AppText>
           <AppText variant="body" color="passInk2" style={styles.line}>
             One QR code for every campus service.

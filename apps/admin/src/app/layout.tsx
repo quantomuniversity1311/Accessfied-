@@ -3,7 +3,7 @@ import { Providers } from "@/lib/providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Quantum Access Admin", template: "%s · Quantum Access Admin" },
+  title: { default: "Accessfied Admin", template: "%s · Accessfied Admin" },
   description: "Service access administration for Quantum University.",
   robots: { index: false, follow: false },
 };

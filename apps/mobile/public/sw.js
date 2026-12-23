@@ -1,5 +1,5 @@
 /*
- * Quantum Access service worker.
+ * Accessfied service worker.
  *
  * Caches public, static files only: the hashed JavaScript bundle, fonts and the QR decoder.
  * Never cached: /api (identities, codes, scans, history), the HTML page, or anything that isn't a
