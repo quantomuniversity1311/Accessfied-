@@ -21,12 +21,7 @@ export function ToastHost() {
 
   if (!message) return null;
   return (
-    <Animated.View
-      key={id}
-      entering={FadeInDown.duration(200)}
-      exiting={FadeOutDown.duration(160)}
-      accessibilityLiveRegion="polite"
-      style={[styles.toast, { bottom: insets.bottom + 96, backgroundColor: colors.primary }]}>
+    <Animated.View key={id} entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(160)} accessibilityLiveRegion="polite" style={[styles.toast, { bottom: insets.bottom + 108, backgroundColor: colors.primary }]}>
       <StatusMark kind="granted" size={16} />
       <AppText variant="rowSmall" color="onPrimary">
         {message}

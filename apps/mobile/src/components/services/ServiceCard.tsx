@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { AppText, IconTile, StatusLabel, Touchable } from '@/components/ui';
 import { inactiveReason } from '@/hooks/useStudent';
-import { useAppTheme } from '@/theme';
+import { radius, softShadow, useAppTheme } from '@/theme';
 import type { ServiceView, SessionView } from '@/types';
 import { formatDayAndTime, formatSpan } from '@/utils/time';
 import { DayStrip } from './DayStrip';
@@ -33,11 +33,7 @@ export function ServiceCard({ view, now, onPress }: { view: ServiceView; now: nu
   const line = current ? `${current.name}, ${hours(current)}` : sessions.length ? 'No session right now' : 'No sessions today';
   const upcoming = next ? `${next.name}, ${formatDayAndTime(next.startsAt, now)}` : 'None scheduled';
   return (
-    <Touchable
-      onPress={onPress}
-      pressedScale={0.985}
-      accessibilityHint="Opens service details"
-      style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.line }]}>
+    <Touchable onPress={onPress} pressedScale={0.985} accessibilityHint="Opens service details" style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.line }]}>
       <View style={styles.head}>
         <IconTile name={icon} size={46} muted={!active} />
         <View style={styles.fill}>
@@ -64,7 +60,7 @@ export function ServiceCard({ view, now, onPress }: { view: ServiceView; now: nu
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 20, borderWidth: 1, padding: 16, gap: 13 },
+  card: { borderRadius: radius.card, borderWidth: 1, padding: 16, gap: 14, ...softShadow },
   head: { flexDirection: 'row', gap: 12, alignItems: 'center' },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   fill: { flex: 1 },

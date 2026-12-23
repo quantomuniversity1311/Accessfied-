@@ -1,10 +1,10 @@
 import { Children, Fragment, type PropsWithChildren, type ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import { radius, useAppTheme } from '@/theme';
+import { radius, softShadow, useAppTheme } from '@/theme';
 import { AppText } from './AppText';
 import { Touchable } from './Touchable';
 
-/** Flat card: a surface and a hairline, no shadow. */
+/** Card: a surface, a hairline and a soft shadow. */
 export function Card({ children, style }: PropsWithChildren<{ style?: StyleProp<ViewStyle> }>) {
   const { colors } = useAppTheme();
   return <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.line }, style]}>{children}</View>;
@@ -53,7 +53,7 @@ export function Section({ title, action, children }: SectionProps) {
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: radius.card, borderWidth: 1, padding: 16 },
+  card: { borderRadius: radius.card, borderWidth: 1, padding: 16, ...softShadow },
   list: { padding: 0, paddingHorizontal: 16 },
   rule: { height: 1 },
   section: { gap: 12 },

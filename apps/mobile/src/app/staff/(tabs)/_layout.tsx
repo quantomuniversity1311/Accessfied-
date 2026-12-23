@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router/js-tabs';
 import { TabBar, type TabItem } from '@/components/navigation/TabBar';
+import { TAB_SPACE, TabSpaceContext } from '@/components/navigation/tabSpace';
 import { useAppTheme } from '@/theme';
 
 const items: TabItem[] = [
@@ -15,10 +16,12 @@ const hiddenOn = ['scan'];
 export default function StaffTabs() {
   const { colors } = useAppTheme();
   return (
-    <Tabs screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.bg } }} tabBar={(props) => <TabBar {...props} items={items} hiddenOn={hiddenOn} />}>
-      {items.map((item) => (
-        <Tabs.Screen key={item.name} name={item.name} options={{ title: item.label }} />
-      ))}
-    </Tabs>
+    <TabSpaceContext value={TAB_SPACE}>
+      <Tabs screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.bg } }} tabBar={(props) => <TabBar {...props} items={items} hiddenOn={hiddenOn} />}>
+        {items.map((item) => (
+          <Tabs.Screen key={item.name} name={item.name} options={{ title: item.label }} />
+        ))}
+      </Tabs>
+    </TabSpaceContext>
   );
 }

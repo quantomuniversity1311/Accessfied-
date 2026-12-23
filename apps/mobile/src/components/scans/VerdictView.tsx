@@ -29,17 +29,30 @@ const reasonIcons: Record<string, IconName> = {
   SCHEDULE_UNAVAILABLE: 'calendar',
 };
 
+/** One ring that opens out as the verdict lands, then is gone. Decoration only. */
+function Ripple({ color, size }: { color: string; size: number }) {
+  const progress = useSharedValue(0);
+  useEffect(() => {
+    progress.set(withTiming(1, { duration: 620, easing: Easing.out(Easing.cubic) }));
+  }, [progress]);
+  const animated = useAnimatedStyle(() => ({ opacity: 0.4 * (1 - progress.get()), transform: [{ scale: 0.9 + progress.get() * 0.7 }] }));
+  return <Animated.View aria-hidden style={[styles.ripple, { borderColor: color, borderRadius: size * 0.34 }, animated]} />;
+}
+
 function VerdictSign({ outcome, size }: { outcome: Outcome; size: number }) {
   const { ink } = verdictColors[outcome];
   return (
-    <Animated.View entering={ZoomIn.duration(180)}>
-      <Svg width={size} height={size} viewBox="0 0 64 64" aria-hidden>
-        <Rect x={6} y={6} width={52} height={52} rx={16} fill="none" stroke={ink} strokeWidth={6} />
-        <G fill="none" stroke={ink} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round">
-          <Path d={symbols[outcome]} />
-        </G>
-      </Svg>
-    </Animated.View>
+    <View>
+      <Ripple color={ink} size={size} />
+      <Animated.View entering={ZoomIn.duration(180)}>
+        <Svg width={size} height={size} viewBox="0 0 64 64" aria-hidden>
+          <Rect x={6} y={6} width={52} height={52} rx={16} fill="none" stroke={ink} strokeWidth={6} />
+          <G fill="none" stroke={ink} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round">
+            <Path d={symbols[outcome]} />
+          </G>
+        </Svg>
+      </Animated.View>
+    </View>
   );
 }
 
@@ -186,6 +199,7 @@ const styles = StyleSheet.create({
   footer: { width: '100%', maxWidth: MAX_CONTENT_WIDTH, alignSelf: 'center', paddingHorizontal: space.gutter, gap: 10, alignItems: 'stretch' },
   verdict: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 16, paddingVertical: 20 },
   verdictCompact: { gap: 8, paddingVertical: 8 },
+  ripple: { ...StyleSheet.absoluteFill, borderWidth: 4 },
   headlineSmall: { fontSize: 37, lineHeight: 41 },
   replay: { borderWidth: 2, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 8 },
   reason: { minHeight: 66, borderRadius: 22, flexDirection: 'row', alignItems: 'center', gap: 13, paddingHorizontal: 18, paddingVertical: 12 },

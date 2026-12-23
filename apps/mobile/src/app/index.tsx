@@ -3,7 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AppText, BrandMark, Button, LoadingDots, MarkField } from '@/components/ui';
+import { AppText, BrandMark, Button, LoadingDots, PassSurface } from '@/components/ui';
 import { useAuthStore } from '@/store/auth';
 import { light } from '@/theme';
 
@@ -27,7 +27,7 @@ export default function Index() {
   return (
     <View testID="splash" style={styles.screen}>
       <StatusBar style="light" />
-      <MarkField size={760} color={light.passArt} style={styles.field} />
+      <PassSurface style={StyleSheet.absoluteFill} mark={{ size: 760, style: { left: 70, top: -190 } }} />
       <View style={[styles.words, { paddingBottom: insets.bottom + 56 }]}>
         <BrandMark size={76} ink="#FFFFFF" tail={light.live} background={light.pass} />
         <View style={styles.name}>
@@ -56,7 +56,6 @@ export default function Index() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, overflow: 'hidden', backgroundColor: light.pass, justifyContent: 'flex-end' },
-  field: { left: 70, top: -190 },
   words: { paddingHorizontal: 32, gap: 28 },
   name: { gap: 10 },
   line: { fontSize: 18, lineHeight: 26 },

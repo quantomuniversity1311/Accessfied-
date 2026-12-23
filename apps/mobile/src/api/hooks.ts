@@ -6,6 +6,10 @@ import type { ScanRecord, ServiceView } from '@/types';
 import { qa } from './client';
 import { toScanRecord, toServiceView } from './mappers';
 import { noteServerTime, serverNow } from './serverClock';
+import { campusDate, DAY } from '@/utils/time';
+
+/** How far back a scan list looks when the screen sets no start date. */
+const DEFAULT_DAYS = 30;
 
 export const keys = {
   services: ['me', 'services'] as const,
@@ -50,9 +54,13 @@ export function useMyScans(filter: ScanFilter, enabled = true): UseInfiniteQuery
     enabled,
     initialPageParam: undefined as string | undefined,
     queryFn: async ({ pageParam }): Promise<ScanPage> => {
+      // Both ends, always: the server reads a lone start date as that one day, and no dates as today.
+      const now = serverNow();
+      const from = filter.from ?? campusDate(now - (DEFAULT_DAYS - 1) * DAY);
+      const to = filter.to ?? campusDate(now);
       const { data } = await call(() =>
         qa.api.GET('/api/v1/me/scans', {
-          params: { query: { from: filter.from, to: filter.to, serviceId: filter.serviceId, decision: filter.decision, q: filter.q || undefined, cursor: pageParam, limit: filter.limit ?? 30 } },
+          params: { query: { from, to, serviceId: filter.serviceId, decision: filter.decision, q: filter.q || undefined, cursor: pageParam, limit: filter.limit ?? 30 } },
         }),
       );
       return { items: (data.items ?? []).map(toScanRecord), next: data.nextCursor ?? undefined };

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTabSpace } from '@/components/navigation/tabSpace';
 import { MAX_CONTENT_WIDTH, space, useAppTheme } from '@/theme';
 import { AppText } from './AppText';
 import { IconButton } from './IconButton';
@@ -21,10 +22,11 @@ interface ScreenProps {
 export function Screen({ children, title, onBack, refreshing = false, onRefresh, gap = space.xl }: ScreenProps) {
   const { colors } = useAppTheme();
   const insets = useSafeAreaInsets();
+  const tabSpace = useTabSpace();
   return (
     <ScrollView
       style={{ backgroundColor: colors.bg }}
-      contentContainerStyle={[styles.page, { gap, paddingTop: insets.top + (onBack ? 4 : 14), paddingBottom: insets.bottom + 40 }]}
+      contentContainerStyle={[styles.page, { gap, paddingTop: insets.top + (onBack ? 4 : 14), paddingBottom: insets.bottom + 40 + tabSpace }]}
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
       refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.ink2} colors={[colors.primary]} progressBackgroundColor={colors.surface} /> : undefined}>

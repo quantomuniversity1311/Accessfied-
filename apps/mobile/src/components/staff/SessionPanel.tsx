@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { AppText, Button, StatusMark } from '@/components/ui';
+import { AppText, Button, PassSurface, StatusMark } from '@/components/ui';
 import { dark, qrColors, radius, useAppTheme } from '@/theme';
 import type { ServiceView } from '@/types';
 import { formatDayAndTime, formatDuration, formatSpan, formatTime } from '@/utils/time';
@@ -30,7 +30,7 @@ export function SessionPanel({ service, now, onScan }: SessionPanelProps) {
         : 'No session scheduled';
 
   return (
-    <View style={[styles.panel, { backgroundColor: colors.pass }]}>
+    <PassSurface style={styles.panel} mark={{ size: 300, style: { right: -110, top: -96 } }}>
       <View style={styles.head}>
         <View style={styles.fill}>
           <AppText variant="session" color="passInk" accessibilityRole="header">
@@ -49,10 +49,10 @@ export function SessionPanel({ service, now, onScan }: SessionPanelProps) {
       </View>
 
       <View accessible accessibilityRole="progressbar" accessibilityLabel={`${session?.name ?? service.name}, ${remaining}`} style={styles.progress}>
-        <View style={[styles.track, { backgroundColor: colors.passLine }]}>
+        <View style={[styles.track, { backgroundColor: 'rgba(255, 255, 255, 0.18)' }]}>
           <View style={[styles.done, { width: `${progress * 100}%`, backgroundColor: open ? dark.okMark : colors.passOutline }]} />
         </View>
-        {open ? <View style={[styles.now, { left: `${progress * 100}%`, backgroundColor: colors.live, borderColor: colors.pass }]} /> : null}
+        {open ? <View style={[styles.now, { left: `${progress * 100}%`, backgroundColor: colors.passLive, borderColor: colors.pass }]} /> : null}
       </View>
       <View style={styles.times}>
         <AppText variant="support" color="passInk2" tabular>
@@ -64,7 +64,7 @@ export function SessionPanel({ service, now, onScan }: SessionPanelProps) {
       </View>
 
       <Button large label="Start scanning" icon="scan" onPress={onScan} tone={{ background: qrColors.paper, ink: dark.onPrimary }} style={styles.button} />
-    </View>
+    </PassSurface>
   );
 }
 
@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1, gap: 2 },
   state: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingTop: 9 },
   progress: { height: 22, justifyContent: 'center', marginTop: 16 },
-  track: { height: 14, borderRadius: 4.5, overflow: 'hidden' },
+  track: { height: 14, borderRadius: 7, overflow: 'hidden' },
   done: { height: 14 },
   now: { position: 'absolute', top: -2, width: 7, height: 26, marginLeft: -3.5, borderRadius: 4, borderWidth: 2 },
   times: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, marginTop: 6 },

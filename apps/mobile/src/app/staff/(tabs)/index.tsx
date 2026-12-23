@@ -3,10 +3,11 @@ import { StyleSheet, View } from 'react-native';
 import { useMyScans, useResource } from '@/api/hooks';
 import { ScanRow } from '@/components/scans/ScanRow';
 import { SessionPanel } from '@/components/staff/SessionPanel';
-import { AppText, Avatar, Banner, Bone, Card, List, Message, Screen, Section, Segmented, Skeleton, StatusMark } from '@/components/ui';
+import { AppText, Banner, Bone, Card, Enter, List, Message, PersonHeader, Screen, Section, Segmented, Skeleton, StatusMark } from '@/components/ui';
 import { useCounter } from '@/hooks/useCounter';
 import { useNow } from '@/hooks/useNow';
 import { useAccount } from '@/hooks/useStudent';
+import { radius, useAppTheme } from '@/theme';
 import { campusDate, formatTime } from '@/utils/time';
 
 export default function StaffHome() {
@@ -18,20 +19,15 @@ export default function StaffHome() {
   const recent = useMyScans({ from: campusDate(now), serviceId: service?.id, limit: 3 }, service !== undefined);
 
   return (
-    <Screen gap={14} refreshing={resource.refreshing} onRefresh={() => {
-      resource.reload();
-      void recent.refetch();
-    }}>
+    <Screen
+      gap={14}
+      refreshing={resource.refreshing}
+      onRefresh={() => {
+        resource.reload();
+        void recent.refetch();
+      }}>
       <View style={styles.header}>
-        <Avatar name={person.name} size={50} />
-        <View style={styles.fill}>
-          <AppText variant="name" accessibilityRole="header" numberOfLines={1}>
-            {person.name}
-          </AppText>
-          <AppText variant="id" color="ink2">
-            {person.id}
-          </AppText>
-        </View>
+        <PersonHeader name={person.name} id={person.id} now={now} />
       </View>
 
       {resource.status === 'loading' ? (
@@ -53,37 +49,39 @@ export default function StaffHome() {
         <Message icon="ban" title="No services to scan for" body="You aren’t assigned to any service right now. Contact the administration office." action={{ label: 'Check again', onPress: resource.reload }} />
       ) : (
         <>
-          {assigned.length > 1 ? (
-            <Segmented label="Service at this counter" options={assigned.map((item) => ({ value: item.id, label: item.name }))} value={service.id} onChange={selectService} />
-          ) : (
-            <AppText variant="rowSmall">{service.name}</AppText>
-          )}
+          {assigned.length > 1 ? <Segmented label="Service at this counter" options={assigned.map((item) => ({ value: item.id, label: item.name }))} value={service.id} onChange={selectService} /> : <AppText variant="rowSmall">{service.name}</AppText>}
 
           {resource.status === 'offline' ? <Banner text={`You’re offline. Scans can’t be checked. Showing what was loaded at ${formatTime(resource.savedAt ?? now)}.`} /> : null}
 
-          <SessionPanel service={service} now={now} onScan={() => router.navigate('/staff/scan')} />
+          <Enter>
+            <SessionPanel service={service} now={now} onScan={() => router.navigate('/staff/scan')} />
+          </Enter>
 
-          <View style={styles.stats}>
-            <Stat value={service.grantedToday ?? 0} label="Granted today" kind="granted" />
-            <Stat value={service.deniedToday ?? 0} label="Denied today" kind="denied" />
-          </View>
-          <View style={styles.recent}>
-            <Section title="Recent scans" action={recent.scans.length ? { label: 'See all', onPress: () => router.navigate('/staff/history') } : undefined}>
-              {recent.scans.length ? (
-                <List>
-                  {recent.scans.slice(0, 3).map((scan) => (
-                    <ScanRow key={scan.id} scan={scan} view="brief" />
-                  ))}
-                </List>
-              ) : (
-                <Card>
-                  <AppText variant="support" color="ink2">
-                    {recent.isPending ? 'Loading…' : 'No scans yet today.'}
-                  </AppText>
-                </Card>
-              )}
-            </Section>
-          </View>
+          <Enter order={1}>
+            <View style={styles.stats}>
+              <Stat value={service.grantedToday ?? 0} label="Granted today" kind="granted" />
+              <Stat value={service.deniedToday ?? 0} label="Denied today" kind="denied" />
+            </View>
+          </Enter>
+          <Enter order={2}>
+            <View style={styles.recent}>
+              <Section title="Recent scans" action={recent.scans.length ? { label: 'See all', onPress: () => router.navigate('/staff/history') } : undefined}>
+                {recent.scans.length ? (
+                  <List>
+                    {recent.scans.slice(0, 3).map((scan) => (
+                      <ScanRow key={scan.id} scan={scan} view="brief" />
+                    ))}
+                  </List>
+                ) : (
+                  <Card>
+                    <AppText variant="support" color="ink2">
+                      {recent.isPending ? 'Loading…' : 'No scans yet today.'}
+                    </AppText>
+                  </Card>
+                )}
+              </Section>
+            </View>
+          </Enter>
         </>
       )}
     </Screen>
@@ -91,28 +89,29 @@ export default function StaffHome() {
 }
 
 function Stat({ value, label, kind }: { value: number; label: string; kind: 'granted' | 'denied' }) {
+  const { colors } = useAppTheme();
+  const granted = kind === 'granted';
   return (
-    <Card style={styles.stat}>
+    <View style={[styles.stat, { backgroundColor: granted ? colors.okTint : colors.noTint }]}>
       <View accessible accessibilityLabel={`${value} ${label.toLowerCase()}`}>
-        <AppText variant="figure" tabular>
+        <AppText variant="figure" color={granted ? 'ok' : 'no'} tabular>
           {value}
         </AppText>
         <View style={styles.statLabel}>
           <StatusMark kind={kind} />
-          <AppText variant="support" color="ink2">
+          <AppText variant="supportStrong" color="ink2">
             {label}
           </AppText>
         </View>
       </View>
-    </Card>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 4 },
-  fill: { flex: 1, minWidth: 0 },
-  stats: { flexDirection: 'row', gap: 10, marginTop: 14 },
-  stat: { flex: 1, paddingTop: 14, paddingBottom: 15 },
+  header: { marginBottom: 4 },
+  stats: { flexDirection: 'row', gap: 10 },
+  stat: { flex: 1, borderRadius: radius.card, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 15 },
   statLabel: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   recent: { marginTop: 12 },
 });

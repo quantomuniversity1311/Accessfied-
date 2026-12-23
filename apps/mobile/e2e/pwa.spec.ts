@@ -17,6 +17,8 @@ test('a wrong password gets the same answer as an unknown ID', async ({ page }) 
 
 test('student sees services and a live code; credentials stay in HttpOnly cookies', async ({ page, context }) => {
   await page.goto('/login');
+  await expect(page.getByLabel('Student or staff ID')).toBeVisible();
+  await page.waitForTimeout(600); // let the entrance finish
   await page.screenshot(shot('01-login'));
   await logIn(page, STUDENT.id, STUDENT.password);
   await expect(page.getByText('Your services')).toBeVisible();
